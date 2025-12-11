@@ -1,0 +1,21 @@
+//
+//  dev.xcconfig
+//  IKara
+//
+//  Created by Lê Đức Nghĩa on 30/12/2024.
+//
+
+// Configuration settings file format documentation can be found at:
+// https://help.apple.com/xcode/#/dev745c5c974
+PRODUCT_NAME = iKara-dev
+PRODUCT_BUNDLE_IDENTIFIER = com.vnapp.iKara
+GAE_URL = https:\/\/google.com
+// = https:\/\/dev.ikara.co
+BASE_URL = https:\/\/www.ikara.co
+GOOGLE_SERVICE_INFO_PLIST = GoogleService-Info.plist
+APP_VERSION = 10.51.6
+APP_BUILD = 35
+END_POINT_UPLOAD = data4.ikara.co:9000
+REGION = us-east-1
+ACCESS_KEY = writeonlyuser
+SECRET_KEY = awJBPnZwvVpGYmp5MDQsw3Ry7z5EsyAE

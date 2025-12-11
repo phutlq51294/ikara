@@ -1,0 +1,21 @@
+# CocoaPods
+Pods/
+Podfile.lock
+
+# Xcode user-specific files
+*.xcuserstate
+*.xcuserdata/
+*.xcuserdatad/
+
+# Derived data
+DerivedData/
+
+# Xcode workspace
+*.xcworkspace
+
+# Swift Package Manager
+.build/
+Packages/
+
+# User state
+*.xcuserstate

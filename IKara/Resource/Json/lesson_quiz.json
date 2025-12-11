@@ -1,0 +1,1293 @@
+{
+  "parts": [
+    {
+      "id": "1",
+      "title": "Phần 1: Đổ xăng đầy bình - lấy hơi",
+      "lessons": [
+        {
+          "id": "1",
+          "lessonTitle": "Bài 1: Hát không có hơi hám - Không xăng, sao mà chạy",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/2_compress.mp4",
+          "lessonFocus": [
+            "Hơi thở là nhiên liệu cho giọng hát.",
+            "Lấy hơi đúng bằng bụng dưới - không nâng vai.",
+            "Thiếu hơi khiến giọng mờ, yếu và đuối sức.",
+            "Luyện hơi trước gương, hít sâu - thở đều mỗi ngày."
+          ],
+          "questions": [
+            {
+              "id": "1",
+              "question": "Trong bài học, \"xăng\" được ví như điều gì trong giọng hát?",
+              "options": [
+                "Âm lượng",
+                "Cao độ",
+                "Hơi thở",
+                "Sự tự tin"
+              ],
+              "correctAnswer": "Hơi thở"
+            },
+            {
+              "id": "2",
+              "question": "Khi lấy hơi đúng cách, cơ thể sẽ phản ứng như thế nào?",
+              "options": [
+                "Ngực phình ra nhiều",
+                "Vai nhấc cao lên",
+                "Bụng dưới phình lên và hạ xuống theo hơi",
+                "Gồng cơ cổ để giữ hơi"
+              ],
+              "correctAnswer": "Bụng dưới phình lên và hạ xuống theo hơi"
+            },
+            {
+              "id": "3",
+              "question": "Hậu quả phổ biến khi hát mà không có đủ hơi là gì?",
+              "options": [
+                "Giọng bị run và mất nhịp",
+                "Giọng bị mờ, không rõ chữ và đuối sức",
+                "Bị nói lắp khi hát",
+                "Giọng bị quá vang, nghe chói tai"
+              ],
+              "correctAnswer": "Giọng bị mờ, không rõ chữ và đuối sức"
+            },
+            {
+              "id": "4",
+              "question": "Lương Bằng Quang khuyên người học nên luyện tập hơi thở vào thời điểm nào là hiệu quả nhất?",
+              "options": [
+                "Trước khi ăn sáng",
+                "Khi vừa mới tập thể dục xong",
+                "Khi đang nằm nghỉ ngơi",
+                "Trước gương để quan sát bụng"
+              ],
+              "correctAnswer": "Trước gương để quan sát bụng"
+            },
+            {
+              "id": "5",
+              "question": "Trong quá trình luyện hơi, điều nào sau đây là KHÔNG đúng?",
+              "options": [
+                "Hít sâu bằng mũi, thở ra bằng miệng",
+                "Cố nín thở thật lâu dù bị gồng",
+                "Duy trì hơi ra đều, nhẹ, không dồn ép",
+                "Thực hiện lặp lại hàng ngày để thành phản xạ"
+              ],
+              "correctAnswer": "Cố nín thở thật lâu dù bị gồng"
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "lessonTitle": "Bài 2: Nhanh và nhiều - Hát mà cũng làm biếng thì...",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/3_compress.mp4",
+          "lessonFocus": [
+            "Tiến bộ đến từ luyện tập thường xuyên, liên tục.",
+            "Nhanh và nhiều nghĩa là luyện lặp lại liên tục với tốc độ cao.",
+            "Lặp lại giúp hình thành phản xạ tự nhiên cho giọng hát.",
+            "Hãy tập như trong phòng gym - đều đặn, không lười."
+          ],
+          "questions": [
+            {
+              "id": "6",
+              "question": "Theo Lương Bằng Quang, điều gì khiến nhiều người học hát chậm tiến bộ?",
+              "options": [
+                "Không có năng khiếu",
+                "Không chịu tập thường xuyên và liên tục",
+                "Không học đúng giáo trình",
+                "Không nghe đủ thể loại nhạc"
+              ],
+              "correctAnswer": "Không chịu tập thường xuyên và liên tục"
+            },
+            {
+              "id": "7",
+              "question": "Câu “Nhanh và nhiều” trong bài học muốn nhấn mạnh điều gì?",
+              "options": [
+                "Hát nhanh để tiết kiệm thời gian",
+                "Hát nhiều bài để tạo phong cách riêng",
+                "Cần luyện tập lặp lại liên tục, tốc độ cao để thành thạo kỹ năng hát",
+                "Tập nhiều thể loại để chọn một hướng phù hợp"
+              ],
+              "correctAnswer": "Cần luyện tập lặp lại liên tục, tốc độ cao để thành thạo kỹ năng hát"
+            },
+            {
+              "id": "8",
+              "question": "Luyện tập lặp đi lặp lại một động tác trong thời gian ngắn giúp gì cho người học hát?",
+              "options": [
+                "Tránh bị chán",
+                "Giúp não ghi nhớ và tạo phản xạ tự nhiên",
+                "Dễ bắt chước người nổi tiếng",
+                "Tăng quãng giọng nhanh chóng"
+              ],
+              "correctAnswer": "Giúp não ghi nhớ và tạo phản xạ tự nhiên"
+            },
+            {
+              "id": "9",
+              "question": "Trong bài học, Lương Bằng Quang ví việc lười tập hát giống với điều gì?",
+              "options": [
+                "Đi xe không có thắng",
+                "Leo núi mà không chuẩn bị thể lực",
+                "Làm biếng khi hát như... làm biếng trong phòng gym",
+                "Ngủ mà quên tắt nhạc"
+              ],
+              "correctAnswer": "Làm biếng khi hát như... làm biếng trong phòng gym"
+            },
+            {
+              "id": "10",
+              "question": "Người học hát nên chọn cách luyện tập nào sau đây để cải thiện hiệu quả?",
+              "options": [
+                "Mỗi ngày chỉ nghe nhạc là đủ",
+                "Mỗi ngày luyện đều các bài một lần là đủ",
+                "Chọn một kỹ thuật, luyện nhanh và lặp lại nhiều lần trong thời gian ngắn",
+                "Chỉ hát khi có cảm hứng"
+              ],
+              "correctAnswer": "Chọn một kỹ thuật, luyện nhanh và lặp lại nhiều lần trong thời gian ngắn"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "lessonTitle": "Bài 3: Xài mát tay - Giọng ấm, dày và đầy!",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/4_compress.mp4",
+          "lessonFocus": [
+            "Biết dùng kỹ thuật đúng để điều khiển giọng hiệu quả.",
+            "Hơi thở và khẩu hình là chìa khóa để giọng ấm và dày.",
+            "Mở khẩu hình, tập trung âm ở ngực để giọng tròn đầy.",
+            "Tránh ép cổ họng - hát phải thoải mái và tự nhiên."
+          ],
+          "questions": [
+            {
+              "id": "11",
+              "question": "Từ “Xài mát tay” trong tiêu đề bài học muốn ám chỉ điều gì?",
+              "options": [
+                "Tay đánh nhạc giỏi",
+                "Người có năng khiếu hát bẩm sinh",
+                "Người biết dùng kỹ thuật đúng sẽ điều khiển giọng tốt hơn",
+                "Người có giọng tự nhiên vang"
+              ],
+              "correctAnswer": "Người biết dùng kỹ thuật đúng sẽ điều khiển giọng tốt hơn"
+            },
+            {
+              "id": "12",
+              "question": "Để làm cho giọng ấm và dày hơn, yếu tố nào sau đây là quan trọng nhất?",
+              "options": [
+                "Chỉ cần tăng âm lượng",
+                "Điều chỉnh khẩu hình và hơi thở đúng cách",
+                "Hát thật nhỏ để giữ chất",
+                "Dùng echo và reverb thật nhiều"
+              ],
+              "correctAnswer": "Điều chỉnh khẩu hình và hơi thở đúng cách"
+            },
+            {
+              "id": "13",
+              "question": "Một trong các mẹo mà bài học hướng dẫn để giúp giọng tròn đầy hơn là gì?",
+              "options": [
+                "Ngậm miệng khi hát",
+                "Hát với âm mũi liên tục",
+                "Mở rộng khẩu hình và tập trung vào âm ở vùng ngực",
+                "Hít thở qua ngực thay vì bụng"
+              ],
+              "correctAnswer": "Mở rộng khẩu hình và tập trung vào âm ở vùng ngực"
+            },
+            {
+              "id": "14",
+              "question": "Khi luyện tập để có giọng ấm và đầy, sai lầm phổ biến nào sau đây cần tránh?",
+              "options": [
+                "Dùng giọng thật nhỏ để không mệt",
+                "Ép giọng bằng cổ họng khiến giọng căng và nghẹt",
+                "Luyện hơi liên tục mỗi ngày",
+                "Tập phát âm từng chữ rõ"
+              ],
+              "correctAnswer": "Ép giọng bằng cổ họng khiến giọng căng và nghẹt"
+            },
+            {
+              "id": "15",
+              "question": "Vì sao nhiều người có giọng yếu, mỏng dù hát đúng nốt?",
+              "options": [
+                "Do chưa quen với tempo",
+                "Do thiếu năng khiếu",
+                "Vì chưa biết cách đẩy hơi và mở khẩu hình đúng",
+                "Do chọn sai thể loại nhạc"
+              ],
+              "correctAnswer": "Vì chưa biết cách đẩy hơi và mở khẩu hình đúng"
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "lessonTitle": "Bài 4: Đẹp từ gốc tới ngọn - Cái tướng phải sang",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/5_compress.mp4",
+          "lessonFocus": [
+            "Tư thế, phong thái tự tin giúp giọng hát chuyên nghiệp.",
+            "Đứng thẳng, vai thả lỏng, cằm giữ vừa phải để hỗ trợ hơi.",
+            "Ánh mắt và biểu cảm cần hướng về người nghe.",
+            "Ngoại hình và tư thế đúng giúp tăng cảm hứng luyện tập."
+          ],
+          "questions": [
+            {
+              "id": "16",
+              "question": "Trong bài học, “cái tướng phải sang” có ý nghĩa gì?",
+              "options": [
+                "Trang phục biểu diễn phải đẹp",
+                "Phải có ngoại hình nổi bật mới thu hút",
+                "Phong thái, tư thế khi hát phải tự tin, đĩnh đạc",
+                "Chỉ hợp với người có vóc dáng cao lớn"
+              ],
+              "correctAnswer": "Phong thái, tư thế khi hát phải tự tin, đĩnh đạc"
+            },
+            {
+              "id": "17",
+              "question": "Tư thế đúng khi hát sẽ giúp ích gì cho giọng hát?",
+              "options": [
+                "Không ảnh hưởng gì",
+                "Làm người hát đỡ bị rung giọng",
+                "Hỗ trợ việc lấy hơi và kiểm soát hơi thở hiệu quả",
+                "Giúp tạo ấn tượng về ngoại hình"
+              ],
+              "correctAnswer": "Hỗ trợ việc lấy hơi và kiểm soát hơi thở hiệu quả"
+            },
+            {
+              "id": "18",
+              "question": "Tư thế đúng khi hát cần đảm bảo yếu tố nào sau đây?",
+              "options": [
+                "Gồng vai, ngẩng đầu cao",
+                "Đứng thẳng, thả lỏng vai, giữ cằm vừa phải",
+                "Nghiêng người về phía trước để tăng lực",
+                "Khoanh tay trước ngực để lấy cảm giác"
+              ],
+              "correctAnswer": "Đứng thẳng, thả lỏng vai, giữ cằm vừa phải"
+            },
+            {
+              "id": "19",
+              "question": "Theo bài học, ánh mắt và biểu cảm khi hát nên như thế nào?",
+              "options": [
+                "Nhìn xuống đất để tập trung",
+                "Nhắm mắt để cảm xúc sâu hơn",
+                "Hướng mắt về phía người nghe, biểu cảm rõ ràng",
+                "Không cần quan tâm, chỉ cần hát đúng nốt"
+              ],
+              "correctAnswer": "Hướng mắt về phía người nghe, biểu cảm rõ ràng"
+            },
+            {
+              "id": "20",
+              "question": "Vì sao việc điều chỉnh “ngoại hình” khi hát lại quan trọng trong quá trình luyện giọng?",
+              "options": [
+                "Giúp người nghe thấy bạn chuyên nghiệp",
+                "Là điều kiện để trở thành ca sĩ nổi tiếng",
+                "Tư thế tốt hỗ trợ kỹ thuật thanh nhạc và tạo cảm hứng luyện tập",
+                "Giúp người hát đỡ run trước đám đông"
+              ],
+              "correctAnswer": "Tư thế tốt hỗ trợ kỹ thuật thanh nhạc và tạo cảm hứng luyện tập"
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "lessonTitle": "Bài 5: Con đường tắt - Âm nhạc tư duy - khái niệm mới",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/6_compress.mp4",
+          "lessonFocus": [
+            "Hiểu nhạc bằng tư duy logic, không học vẹt.",
+            "Học nhanh hơn nhờ nắm rõ cấu trúc và nhịp điệu bài hát.",
+            "Nhận diện nhịp, cao độ và cách xử lý từng phần một cách logic.",
+            "Phù hợp cho người mới hoặc bận rộn muốn tiến bộ nhanh."
+          ],
+          "questions": [
+            {
+              "id": "21",
+              "question": "“Âm nhạc tư duy” mà Lương Bằng Quang nhấn mạnh là gì?",
+              "options": [
+                "Học nhạc thông qua luyện tai",
+                "Học hát dựa trên cảm xúc và ngẫu hứng",
+                "Học hát thông minh bằng cách hiểu rõ cấu trúc và tư duy hệ thống",
+                "Học theo bản năng, không cần lý thuyết"
+              ],
+              "correctAnswer": "Học hát thông minh bằng cách hiểu rõ cấu trúc và tư duy hệ thống"
+            },
+            {
+              "id": "22",
+              "question": "Ưu điểm nổi bật của phương pháp “âm nhạc tư duy” là gì?",
+              "options": [
+                "Không cần luyện tập nhiều",
+                "Rút ngắn thời gian học bằng cách nắm logic thay vì học vẹt",
+                "Dựa vào năng khiếu và cảm xúc",
+                "Học chỉ qua nghe chép nhạc"
+              ],
+              "correctAnswer": "Rút ngắn thời gian học bằng cách nắm logic thay vì học vẹt"
+            },
+            {
+              "id": "23",
+              "question": "Trong bài học, âm nhạc tư duy giúp người học nhận diện điều gì?",
+              "options": [
+                "Giai điệu theo thói quen",
+                "Các hợp âm và nhạc lý nâng cao",
+                "Nhịp điệu, cao độ, và cách xử lý bài hát theo từng phần logic",
+                "Cảm xúc bài hát là quan trọng nhất"
+              ],
+              "correctAnswer": "Nhịp điệu, cao độ, và cách xử lý bài hát theo từng phần logic"
+            },
+            {
+              "id": "24",
+              "question": "Theo phương pháp tư duy, người học nên tiếp cận bài hát bằng cách nào trước tiên?",
+              "options": [
+                "Tập hát toàn bộ bài hát luôn",
+                "Hát theo bản gốc càng sớm càng tốt",
+                "Phân tích cấu trúc bài, giai điệu, và tập từng phần một cách có hệ thống",
+                "Tập trung cảm nhạc theo bản năng"
+              ],
+              "correctAnswer": "Phân tích cấu trúc bài, giai điệu, và tập từng phần một cách có hệ thống"
+            },
+            {
+              "id": "25",
+              "question": "Phương pháp “con đường tắt” có thể áp dụng hiệu quả nhất với ai?",
+              "options": [
+                "Người đã học thanh nhạc lâu năm",
+                "Người muốn hát chuyên nghiệp trên sân khấu",
+                "Người mới học hát hoặc bận rộn, cần tiến bộ nhanh",
+                "Người học sáng tác nhạc"
+              ],
+              "correctAnswer": "Người mới học hát hoặc bận rộn, cần tiến bộ nhanh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Phần 2: Tăng tốc - giọng hát bất trị",
+      "lessons": [
+        {
+          "id": "6",
+          "lessonTitle": "Bài 6: Rồ ga - Điều khiển giọng hát bất trị",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/7_compress.mp4",
+          "lessonFocus": [
+            "Giọng bất trị là giọng khó kiểm soát, dễ vỡ hoặc lệch tông.",
+            "Rồ ga nghĩa là kiểm soát lực đẩy hơi như lái xe.",
+            "Luyện từ nốt thấp lên cao để làm chủ giọng.",
+            "Kết hợp hơi, khẩu hình và cảm âm để giọng mượt và đều."
+          ],
+          "questions": [
+            {
+              "id": "26",
+              "question": "Cụm từ “giọng hát bất trị” trong bài học dùng để chỉ điều gì?",
+              "options": [
+                "Giọng không rõ chữ",
+                "Giọng quá trầm không hát nổi",
+                "Giọng dễ bị lệch tông, vỡ nốt, khó kiểm soát khi lên cao hoặc xuống thấp",
+                "Giọng quá êm dịu, không có điểm nhấn"
+              ],
+              "correctAnswer": "Giọng dễ bị lệch tông, vỡ nốt, khó kiểm soát khi lên cao hoặc xuống thấp"
+            },
+            {
+              "id": "27",
+              "question": "“Rồ ga” trong bài học là phép ẩn dụ cho hành động nào khi hát?",
+              "options": [
+                "Hát to dồn dập ngay từ đầu",
+                "Lên tông bất ngờ để tạo ấn tượng",
+                "Điều khiển lực đẩy hơi – tăng giảm đúng lúc như nhấn ga khi lái xe",
+                "Hát bằng cổ thay vì dùng hơi"
+              ],
+              "correctAnswer": "Điều khiển lực đẩy hơi – tăng giảm đúng lúc như nhấn ga khi lái xe"
+            },
+            {
+              "id": "28",
+              "question": "Khi gặp giọng bị vỡ hoặc run khi lên nốt cao, giải pháp đầu tiên nên làm gì?",
+              "options": [
+                "Tập hát nhiều lần thật to",
+                "Bỏ qua đoạn cao, chỉ tập đoạn thấp",
+                "Kiểm soát hơi và luyện tập từ nốt thấp lên cao dần",
+                "Dùng autotune để giấu lỗi"
+              ],
+              "correctAnswer": "Kiểm soát hơi và luyện tập từ nốt thấp lên cao dần"
+            },
+            {
+              "id": "29",
+              "question": "Theo Lương Bằng Quang, điều gì giúp giọng bạn “vào khuôn” dễ điều khiển hơn?",
+              "options": [
+                "Luyện hát cùng beat remix",
+                "Ghi âm lại và nghe kỹ chỗ sai",
+                "Luyện hơi và khẩu hình đúng kết hợp với nhận diện âm thanh",
+                "Bắt chước theo ca sĩ nổi tiếng"
+              ],
+              "correctAnswer": "Luyện hơi và khẩu hình đúng kết hợp với nhận diện âm thanh"
+            },
+            {
+              "id": "30",
+              "question": "Khi kiểm soát tốt “ga giọng”, bạn sẽ đạt được điều gì?",
+              "options": [
+                "Hát to hơn người khác",
+                "Có thể hát được mọi thể loại",
+                "Giọng mượt, đều, không vỡ tiếng kể cả khi lên cao hoặc chuyển nốt",
+                "Không cần luyện tập nhiều vẫn hay"
+              ],
+              "correctAnswer": "Giọng mượt, đều, không vỡ tiếng kể cả khi lên cao hoặc chuyển nốt"
+            }
+          ]
+        },
+        {
+          "id": "7",
+          "lessonTitle": "Bài 7: Lên dây đàn - Miệng là nhạc cụ dễ xài",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/8_compress.mp4",
+          "lessonFocus": [
+            "Miệng là nhạc cụ có thể luyện linh hoạt, dễ thực hành.",
+            "Khẩu hình đúng giúp phát âm rõ, vang và sáng.",
+            "Luyện đọc nhanh nguyên âm, phụ âm để làm mềm cơ miệng.",
+            "Tránh ngậm miệng khi hát - mở khẩu hình vừa đủ."
+          ],
+          "questions": [
+            {
+              "id": "31",
+              "question": "Trong bài học, “miệng là nhạc cụ dễ xài” mang ý nghĩa gì?",
+              "options": [
+                "Miệng có thể bắt chước mọi loại nhạc cụ",
+                "Giọng hát chỉ phụ thuộc vào miệng",
+                "Người học hát có thể luyện tập khẩu hình và phát âm dễ dàng mà không cần thiết bị",
+                "Miệng chỉ cần hát to là sẽ hay"
+              ],
+              "correctAnswer": "Người học hát có thể luyện tập khẩu hình và phát âm dễ dàng mà không cần thiết bị"
+            },
+            {
+              "id": "32",
+              "question": "Vì sao việc “lên dây đàn” cho miệng lại quan trọng khi luyện hát?",
+              "options": [
+                "Giúp giữ được cảm xúc khi hát",
+                "Tăng sức hút khi biểu diễn",
+                "Để cơ miệng linh hoạt, phát âm đúng, rõ lời và tạo âm sắc tốt",
+                "Giúp hát cao hơn một cách tự nhiên"
+              ],
+              "correctAnswer": "Để cơ miệng linh hoạt, phát âm đúng, rõ lời và tạo âm sắc tốt"
+            },
+            {
+              "id": "33",
+              "question": "Một trong những bài tập cơ bản để “lên dây” cho miệng là gì?",
+              "options": [
+                "Ngậm miệng hát thầm",
+                "Tập đọc nhanh các nguyên âm và phụ âm theo tiết tấu",
+                "Gõ nhịp bằng tay khi hát",
+                "Hát với âm mũi liên tục"
+              ],
+              "correctAnswer": "Tập đọc nhanh các nguyên âm và phụ âm theo tiết tấu"
+            },
+            {
+              "id": "34",
+              "question": "Việc luyện khẩu hình có ảnh hưởng gì đến chất lượng âm thanh khi hát?",
+              "options": [
+                "Không ảnh hưởng gì nếu hát đúng nốt",
+                "Ảnh hưởng nhẹ, chỉ cần khi hát tiếng nước ngoài",
+                "Ảnh hưởng lớn đến độ vang, độ sáng, và rõ lời trong giọng hát",
+                "Chỉ giúp hát được nhiều thể loại"
+              ],
+              "correctAnswer": "Ảnh hưởng lớn đến độ vang, độ sáng, và rõ lời trong giọng hát"
+            },
+            {
+              "id": "35",
+              "question": "Người mới học hát thường gặp khó khăn gì liên quan đến khẩu hình?",
+              "options": [
+                "Hát quá to gây khó chịu",
+                "Hay ngậm miệng, không mở khẩu hình đủ rộng nên giọng bí và mờ",
+                "Phát âm nhanh nhưng không giữ đúng nốt",
+                "Hơi thở quá mạnh làm lệch tông"
+              ],
+              "correctAnswer": "Hay ngậm miệng, không mở khẩu hình đủ rộng nên giọng bí và mờ"
+            }
+          ]
+        },
+        {
+          "id": "8",
+          "lessonTitle": "Bài 8: Nghệ sĩ mô phỏng - Máu nghệ sĩ có trong bạn không?",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/9_compress.mp4",
+          "lessonFocus": [
+            "Mô phỏng nghĩa là học điểm hay của người khác để tạo phong cách riêng.",
+            "Giúp định hình chất giọng và khả năng cảm âm.",
+            "Máu nghệ sĩ là sự sáng tạo và cảm thụ âm nhạc tự nhiên.",
+            "Ghi âm, so sánh với bản gốc để cải thiện phong cách."
+          ],
+          "questions": [
+            {
+              "id": "36",
+              "question": "Trong bài học, “nghệ sĩ mô phỏng” được hiểu là gì?",
+              "options": [
+                "Là người bắt chước hoàn toàn ca sĩ nổi tiếng",
+                "Là người tự sáng tác nhạc theo xu hướng",
+                "Là người học cách quan sát, bắt chước điểm hay của người khác để phát triển phong cách riêng",
+                "Là người hát nhép giỏi"
+              ],
+              "correctAnswer": "Là người học cách quan sát, bắt chước điểm hay của người khác để phát triển phong cách riêng"
+            },
+            {
+              "id": "37",
+              "question": "Theo Lương Bằng Quang, kỹ năng mô phỏng giọng hát giúp ích gì cho người học hát?",
+              "options": [
+                "Giúp tiết kiệm thời gian luyện thanh",
+                "Giúp định hình chất giọng và cảm âm tốt hơn",
+                "Giúp tránh lộ khuyết điểm",
+                "Không có lợi ích gì nếu không định đi theo con đường chuyên nghiệp"
+              ],
+              "correctAnswer": "Giúp định hình chất giọng và cảm âm tốt hơn"
+            },
+            {
+              "id": "38",
+              "question": "“Máu nghệ sĩ” trong bài học ám chỉ điều gì?",
+              "options": [
+                "Có tố chất và khả năng cảm thụ, sáng tạo trong âm nhạc",
+                "Có ngoại hình giống ca sĩ",
+                "Có giọng thật to",
+                "Có nhiều fan trên mạng xã hội"
+              ],
+              "correctAnswer": "Có tố chất và khả năng cảm thụ, sáng tạo trong âm nhạc"
+            },
+            {
+              "id": "39",
+              "question": "Một cách luyện mô phỏng hiệu quả được Lương Bằng Quang khuyến khích là gì?",
+              "options": [
+                "Nghe nhạc không lời để tự cảm",
+                "Hát theo karaoke không lời",
+                "Ghi âm lại giọng mình khi bắt chước và so sánh với bản gốc",
+                "Hát ngẫu hứng theo cảm xúc"
+              ],
+              "correctAnswer": "Ghi âm lại giọng mình khi bắt chước và so sánh với bản gốc"
+            },
+            {
+              "id": "40",
+              "question": "Mô phỏng tốt phong cách của nghệ sĩ khác có thể giúp bạn đạt được điều gì sau đây?",
+              "options": [
+                "Trở thành bản sao hoàn hảo",
+                "Dễ đi hát quán",
+                "Rút ngắn thời gian tìm ra phong cách hát riêng",
+                "Không cần học lý thuyết nhạc"
+              ],
+              "correctAnswer": "Rút ngắn thời gian tìm ra phong cách hát riêng"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Phần 3: Chơi với nhạc nền",
+      "lessons": [
+        {
+          "id": "9",
+          "lessonTitle": "Bài 9: Đi tìm đường ray - Không dám hát nhạc sống?",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/10_compress.mp4",
+          "lessonFocus": [
+            "Đường ray là nhịp và giai điệu của bài hát.",
+            "Hát nhạc sống khó vì không có nhịp dẫn - dễ lạc tông.",
+            "Muốn tự tin thì phải nắm chắc nhịp và cấu trúc bài.",
+            "Tập gõ nhịp hoặc hát theo beat đơn giản để giữ đúng đường ray."
+          ],
+          "questions": [
+            {
+              "id": "41",
+              "question": "“Đường ray” trong tiêu đề bài học là ẩn dụ cho yếu tố nào?",
+              "options": [
+                "Cao độ giọng hát",
+                "Lối đi của ca sĩ trên sân khấu",
+                "Nhịp điệu và mạch giai điệu của bài hát",
+                "Cảm xúc truyền tải khi hát"
+              ],
+              "correctAnswer": "Nhịp điệu và mạch giai điệu của bài hát"
+            },
+            {
+              "id": "42",
+              "question": "Vì sao nhiều người “không dám hát nhạc sống\"?",
+              "options": [
+                "Vì nhạc sống quá ồn",
+                "Vì sợ quên lời",
+                "Vì không có nhịp dẫn, dễ bị lạc tông và mất nhịp",
+                "Vì nhạc sống chỉ dành cho ca sĩ chuyên nghiệp"
+              ],
+              "correctAnswer": "Vì không có nhịp dẫn, dễ bị lạc tông và mất nhịp"
+            },
+            {
+              "id": "43",
+              "question": "Theo Lương Bằng Quang, yếu tố then chốt giúp hát nhạc sống tự tin hơn là gì?",
+              "options": [
+                "Hát to hơn bình thường",
+                "Giao tiếp bằng mắt với ban nhạc",
+                "Nắm vững nhịp và cấu trúc bài hát",
+                "Chọn bài hát dễ hát nhất"
+              ],
+              "correctAnswer": "Nắm vững nhịp và cấu trúc bài hát"
+            },
+            {
+              "id": "44",
+              "question": "Một phương pháp luyện “giữ đường ray” hiệu quả trong bài học là gì?",
+              "options": [
+                "Nghe nhạc remix để tập nhịp nhanh",
+                "Hát chậm rãi và ngân dài",
+                "Luyện hát theo beat đơn giản và gõ nhịp theo",
+                "Hát theo ca sĩ gốc để cảm nhạc"
+              ],
+              "correctAnswer": "Luyện hát theo beat đơn giản và gõ nhịp theo"
+            },
+            {
+              "id": "45",
+              "question": "Khi hát nhạc sống, điều gì sau đây nên tránh?",
+              "options": [
+                "Hát tự nhiên theo cảm xúc",
+                "Nghe kỹ tiếng đàn và giữ nhịp",
+                "Phá nhịp, tự ý thay đổi tốc độ bài hát liên tục",
+                "Dùng ánh mắt giao tiếp với ban nhạc"
+              ],
+              "correctAnswer": "Phá nhịp, tự ý thay đổi tốc độ bài hát liên tục"
+            }
+          ]
+        },
+        {
+          "id": "10",
+          "lessonTitle": "Bài 10: Nhạc theo bạn? SAI - Bám víu vào chữ Karaoke!",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/11_compress.mp4",
+          "lessonFocus": [
+            "Người hát phải theo nhạc, không phải nhạc theo mình.",
+            "Luyện karaoke nhiều dễ bị lệ thuộc và mất cảm giác nhịp.",
+            "Bỏ thói quen nhìn chữ chạy - tập đếm nhịp chủ động.",
+            "Khi làm chủ tiết tấu, bạn hát linh hoạt hơn ở mọi thể loại."
+          ],
+          "questions": [
+            {
+              "id": "46",
+              "question": "Theo Lương Bằng Quang, tư duy “nhạc phải theo mình” là đúng hay sai?",
+              "options": [
+                "Đúng – vì người hát cần dẫn dắt nhạc",
+                "Sai – vì người hát cần bám vào nền nhạc đã định sẵn",
+                "Đúng – nếu bạn là ca sĩ chuyên nghiệp",
+                "Sai – vì beat karaoke sẽ luôn điều chỉnh theo bạn"
+              ],
+              "correctAnswer": "Sai – vì người hát cần bám vào nền nhạc đã định sẵn"
+            },
+            {
+              "id": "47",
+              "question": "“Bám víu vào karaoke” trong bài học muốn cảnh báo điều gì?",
+              "options": [
+                "Chỉ nên hát khi có beat karaoke xịn",
+                "Hát quá quen với karaoke",
+                "Bị lệ thuộc vào dòng chữ chạy và không thể hát khi không có karaoke",
+                "Chọn bài quá cũ"
+              ],
+              "correctAnswer": "Bị lệ thuộc vào dòng chữ chạy và không thể hát khi không có karaoke"
+            },
+            {
+              "id": "48",
+              "question": "Trong bài học, cách nào được khuyên để giúp bạn hát chủ động hơn, không phụ thuộc vào karaoke?",
+              "options": [
+                "Hát theo lời nhạc in ra giấy",
+                "Tự đếm nhịp và luyện hát với metronome hoặc beat trống đơn giản",
+                "Tắt tiếng nhạc khi hát",
+                "Nghe nhạc không lời thật nhiều lần"
+              ],
+              "correctAnswer": "Tự đếm nhịp và luyện hát với metronome hoặc beat trống đơn giản"
+            },
+            {
+              "id": "49",
+              "question": "Khi bỏ thói quen \"bám vào karaoke\", người học sẽ cải thiện được điều gì?",
+              "options": [
+                "Có giọng to hơn",
+                "Biết ngân dài hơn",
+                "Làm chủ tiết tấu, xử lý bài hát linh hoạt hơn và hát được với mọi kiểu nhạc",
+                "Nhớ lời bài hát lâu hơn"
+              ],
+              "correctAnswer": "Làm chủ tiết tấu, xử lý bài hát linh hoạt hơn và hát được với mọi kiểu nhạc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Phần 4: Theo chắc nhạc",
+      "lessons": [
+        {
+          "id": "11",
+          "lessonTitle": "Bài 11: Nhớ giữ nhịp - Bên trong nhạc nền có gì?",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/12_compress.mp4",
+          "lessonFocus": [
+            "Giữ nhịp nghĩa là hát theo đúng tiết tấu cố định của nền nhạc.",
+            "Nhạc nền dựa trên vòng hợp âm và cấu trúc nhịp.",
+            "Mất nhịp khiến bạn hát lệch, sai chỗ và mất kiểm soát.",
+            "Luyện bằng metronome hoặc gõ nhịp tay để hát mượt."
+          ],
+          "questions": [
+            {
+              "id": "50",
+              "question": "Trong bài học, “giữ nhịp” khi hát có nghĩa là gì?",
+              "options": [
+                "Hát đều đặn theo cảm xúc",
+                "Hát đúng điểm vào, đúng tốc độ của bản nhạc đã định sẵn",
+                "Hát to hơn nhạc nền",
+                "Ngân dài cuối câu hát"
+              ],
+              "correctAnswer": "Hát đúng điểm vào, đúng tốc độ của bản nhạc đã định sẵn"
+            },
+            {
+              "id": "51",
+              "question": "Yếu tố nào sau đây là “bộ khung” để người hát bám vào khi hát cùng nhạc nền?",
+              "options": [
+                "Giai điệu của ca sĩ",
+                "Vòng hợp âm và cấu trúc nhịp",
+                "Cảm xúc của người hát",
+                "Tốc độ hiển thị lời bài hát"
+              ],
+              "correctAnswer": "Vòng hợp âm và cấu trúc nhịp"
+            },
+            {
+              "id": "52",
+              "question": "Một trong những sai lầm phổ biến khi không giữ được nhịp là gì?",
+              "options": [
+                "Hát sai tone",
+                "Không nhớ lời",
+                "Hát vào sai chỗ, lệch nhạc và mất kiểm soát",
+                "Hát nhỏ tiếng"
+              ],
+              "correctAnswer": "Hát vào sai chỗ, lệch nhạc và mất kiểm soát"
+            },
+            {
+              "id": "53",
+              "question": "Để giữ nhịp tốt hơn, bạn nên luyện tập thế nào?",
+              "options": [
+                "Hát theo cảm giác, không cần để ý beat",
+                "Tập hát với metronome hoặc gõ nhịp tay khi hát",
+                "Tập hát thật to để quen",
+                "Hát theo beat remix để dễ bắt nhịp hơn"
+              ],
+              "correctAnswer": "Tập hát với metronome hoặc gõ nhịp tay khi hát"
+            },
+            {
+              "id": "54",
+              "question": "Nhận biết được nhịp và vòng lặp trong nhạc nền giúp bạn đạt được điều gì?",
+              "options": [
+                "Biết chọn bài dễ hát hơn",
+                "Có thể hát đúng lúc và xử lý bài hát mượt mà",
+                "Tạo ra bản phối mới",
+                "Không cần nhìn lời karaoke"
+              ],
+              "correctAnswer": "Có thể hát đúng lúc và xử lý bài hát mượt mà"
+            }
+          ]
+        },
+        {
+          "id": "12",
+          "lessonTitle": "Bài 12: Nhớ đếm nhịp - Nhạc đơn giản hơn bạn nghĩ",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/13_compress.mp4",
+          "lessonFocus": [
+            "Đếm nhịp giúp biết chính xác lúc vào và chuyển câu hát.",
+            "Hiểu nhịp 4/4 (1-2-3-4) là nền tảng phổ biến nhất.",
+            "Không biết đếm sẽ dễ lệch phách và sai điểm vào.",
+            "Luyện nói 1 2 3 4 theo beat trống để quen nhịp."
+          ],
+          "questions": [
+            {
+              "id": "55",
+              "question": "Việc đếm nhịp khi hát giúp người học đạt được lợi ích gì quan trọng?",
+              "options": [
+                "Hát to hơn",
+                "Ngân dài hơn",
+                "Biết chính xác khi nào cần bắt đầu hát và chuyển câu",
+                "Thêm kỹ thuật rung giọng"
+              ],
+              "correctAnswer": "Biết chính xác khi nào cần bắt đầu hát và chuyển câu"
+            },
+            {
+              "id": "56",
+              "question": "Nhịp 4/4 – loại nhịp phổ biến nhất – được đếm như thế nào?",
+              "options": [
+                "1 – và – 2 – và – 3 – và",
+                "1 – 2 – 3",
+                "1 – 2 – 3 – 4",
+                "1 – 2 – 1 – 2"
+              ],
+              "correctAnswer": "1 – 2 – 3 – 4"
+            },
+            {
+              "id": "57",
+              "question": "Theo Lương Bằng Quang, người học hát thường gặp khó khăn gì khi không biết đếm nhịp?",
+              "options": [
+                "Không chọn được bài phù hợp",
+                "Không biết xử lý đoạn cao",
+                "Hát sai điểm vào câu, bị lệch phách",
+                "Hát không rõ lời"
+              ],
+              "correctAnswer": "Hát sai điểm vào câu, bị lệch phách"
+            },
+            {
+              "id": "58",
+              "question": "Đâu là cách luyện đếm nhịp đơn giản và hiệu quả theo bài học?",
+              "options": [
+                "Tập nói “1 2 3 4” đều đặn theo beat trống",
+                "Hát bài yêu thích không cần beat",
+                "Gõ tay thật nhanh vào bàn",
+                "Tập nhìn dòng karaoke chạy"
+              ],
+              "correctAnswer": "Tập nói “1 2 3 4” đều đặn theo beat trống"
+            },
+            {
+              "id": "59",
+              "question": "Câu nói “nhạc đơn giản hơn bạn nghĩ” trong bài muốn nhấn mạnh điều gì?",
+              "options": [
+                "Học nhạc lý không cần thiết",
+                "Bạn không cần giỏi mới hát hay",
+                "Khi bạn biết cách đếm nhịp, mọi thứ trở nên rõ ràng và dễ hát hơn",
+                "Cứ hát theo cảm xúc là đủ"
+              ],
+              "correctAnswer": "Khi bạn biết cách đếm nhịp, mọi thứ trở nên rõ ràng và dễ hát hơn"
+            }
+          ]
+        },
+        {
+          "id": "13",
+          "lessonTitle": "Bài 13: Nhớ nghe giai điệu",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/14_compress.mp4",
+          "lessonFocus": [
+            "Nghe giai điệu giúp ghi nhớ cao độ và nhịp điệu.",
+            "Nên nghe từng đoạn rồi mô phỏng hoặc ngân theo.",
+            "Không nghe kỹ sẽ hát sai cao độ và tiết tấu.",
+            "Nghe và tập theo từng câu giúp cảm âm và xử lý tự nhiên."
+          ],
+          "questions": [
+            {
+              "id": "60",
+              "question": "Theo bài học, vì sao cần “nghe giai điệu” trước khi hát?",
+              "options": [
+                "Để biết đoạn nào dễ hát",
+                "Để quen với tốc độ beat",
+                "Để ghi nhớ cao độ, nhịp điệu và cách xử lý câu hát",
+                "Để không bị lạc tông"
+              ],
+              "correctAnswer": "Để ghi nhớ cao độ, nhịp điệu và cách xử lý câu hát"
+            },
+            {
+              "id": "61",
+              "question": "Lương Bằng Quang khuyên người học nên nghe giai điệu theo cách nào?",
+              "options": [
+                "Nghe nhạc khi đi ngủ",
+                "Nghe đoạn giai điệu trước – sau đó mô phỏng lại bằng miệng hoặc ngân theo",
+                "Nghe hết bài 3 lần rồi mới hát",
+                "Nghe đồng thời nhiều bài để tăng cảm âm"
+              ],
+              "correctAnswer": "Nghe đoạn giai điệu trước – sau đó mô phỏng lại bằng miệng hoặc ngân theo"
+            },
+            {
+              "id": "62",
+              "question": "Lỗi phổ biến khi không nghe giai điệu kỹ là gì?",
+              "options": [
+                "Quên lời",
+                "Hát sai tiết tấu và cao độ",
+                "Hát quá nhanh",
+                "Hát quá to"
+              ],
+              "correctAnswer": "Hát sai tiết tấu và cao độ"
+            },
+            {
+              "id": "63",
+              "question": "Việc luyện thói quen “nghe giai điệu” thường xuyên mang lại lợi ích gì?",
+              "options": [
+                "Giúp chọn bài hát dễ hơn",
+                "Làm tăng âm lượng khi hát",
+                "Giúp cảm âm tốt hơn và xử lý bài hát tự nhiên hơn",
+                "Học lý thuyết nhạc nhanh hơn"
+              ],
+              "correctAnswer": "Giúp cảm âm tốt hơn và xử lý bài hát tự nhiên hơn"
+            },
+            {
+              "id": "64",
+              "question": "Để luyện “nghe giai điệu” hiệu quả, người học nên tập trung vào điều gì?",
+              "options": [
+                "Thuộc hết lời bài hát",
+                "Tìm bản nhạc có nốt nhạc",
+                "Nghe kỹ phần giai điệu của bài hát, chia nhỏ và ngân theo từng câu",
+                "Hát to hơn nhạc nền"
+              ],
+              "correctAnswer": "Nghe kỹ phần giai điệu của bài hát, chia nhỏ và ngân theo từng câu"
+            }
+          ]
+        },
+        {
+          "id": "14",
+          "lessonTitle": "Bài 14: Nhớ trường đoạn - Bạn đủ tự tin lên sân khấu rồi",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/15_compress.mp4",
+          "lessonFocus": [
+            "Trường đoạn là các phần cấu trúc của bài hát như intro, verse, chorus.",
+            "Chia nhỏ để tập kỹ từng phần giúp nhớ cấu trúc và xử lý tốt.",
+            "Khi thuộc từng đoạn, đúng nhịp và có cảm xúc thì bạn sẵn sàng biểu diễn.",
+            "Luyện từng đoạn nhỏ rồi ghép toàn bài để hoàn thiện."
+          ],
+          "questions": [
+            {
+              "id": "65",
+              "question": "“Trường đoạn” trong bài học có ý nghĩa là gì?",
+              "options": [
+                "Một bài hát kéo dài trên 5 phút",
+                "Một đoạn nhạc không có lời",
+                "Các phần chính như intro, verse, điệp khúc, bridge… cấu thành bài hát",
+                "Một đoạn nhạc khó nhớ"
+              ],
+              "correctAnswer": "Các phần chính như intro, verse, điệp khúc, bridge… cấu thành bài hát"
+            },
+            {
+              "id": "66",
+              "question": "Theo Lương Bằng Quang, vì sao người hát cần chia nhỏ trường đoạn khi luyện tập?",
+              "options": [
+                "Để dễ học lời hơn",
+                "Để tránh chán",
+                "Để nhớ cấu trúc bài và xử lý từng phần kỹ lưỡng",
+                "Để học hát nhanh hơn"
+              ],
+              "correctAnswer": "Để nhớ cấu trúc bài và xử lý từng phần kỹ lưỡng"
+            },
+            {
+              "id": "67",
+              "question": "Một dấu hiệu cho thấy bạn đã sẵn sàng để lên sân khấu là gì?",
+              "options": [
+                "Hát được bài đó 1 lần mà không sai",
+                "Thuộc toàn bộ lời bài hát",
+                "Nhớ rõ từng trường đoạn, vào đúng nhịp, và có cảm xúc khi xử lý",
+                "Đã nghe bài đó trên 50 lần"
+              ],
+              "correctAnswer": "Nhớ rõ từng trường đoạn, vào đúng nhịp, và có cảm xúc khi xử lý"
+            },
+            {
+              "id": "68",
+              "question": "Cách luyện trường đoạn hiệu quả nhất theo bài học là gì?",
+              "options": [
+                "Nghe kỹ bản mẫu và chia nhỏ bài để tập theo từng đoạn, sau đó ghép lại tổng thể",
+                "Chỉ tập trung đoạn điệp khúc",
+                "Hát liên tục không ngừng nghỉ",
+                "Học thuộc lời bài hát theo cảm hứng"
+              ],
+              "correctAnswer": "Nghe kỹ bản mẫu và chia nhỏ bài để tập theo từng đoạn, sau đó ghép lại tổng thể"
+            }
+          ]
+        },
+        {
+          "id": "15",
+          "lessonTitle": "Bài 15: Nhớ chắc tiết tấu - Hát chắc và sạch",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/16_compress.mp4",
+          "lessonFocus": [
+            "Tiết tấu là nhịp điệu và độ dài - ngắn của từng âm.",
+            "Chắc tiết tấu giúp hát rõ ràng và đúng điểm rơi.",
+            "Lỗi phổ biến là hát trễ, lỡ nhịp hoặc nuốt chữ.",
+            "Luyện bằng metronome hoặc gõ tay để hát chắc nhịp."
+          ],
+          "questions": [
+            {
+              "id": "69",
+              "question": "“Tiết tấu” trong bài học đề cập đến yếu tố nào trong âm nhạc?",
+              "options": [
+                "Cao độ của giọng hát",
+                "Độ vang của âm thanh",
+                "Nhịp điệu và độ dài – ngắn của từng âm trong bài hát",
+                "Giai điệu và cảm xúc"
+              ],
+              "correctAnswer": "Nhịp điệu và độ dài – ngắn của từng âm trong bài hát"
+            },
+            {
+              "id": "70",
+              "question": "Vì sao phải “chắc tiết tấu” khi hát?",
+              "options": [
+                "Giúp tránh run giọng khi lên cao",
+                "Giúp tạo ấn tượng với khán giả",
+                "Giúp hát đều, đúng điểm rơi và làm cho phần hát trở nên rõ ràng, sạch sẽ",
+                "Giúp hát nhanh hơn"
+              ],
+              "correctAnswer": "Giúp hát đều, đúng điểm rơi và làm cho phần hát trở nên rõ ràng, sạch sẽ"
+            },
+            {
+              "id": "71",
+              "question": "Theo bài học, phương pháp hiệu quả để luyện tiết tấu là gì?",
+              "options": [
+                "Tập trung nghe cảm xúc của bài hát",
+                "Hát theo metronome hoặc gõ tay đếm theo nhịp",
+                "Ghi âm lại và tự điều chỉnh",
+                "Tăng âm lượng beat để dễ bắt nhịp"
+              ],
+              "correctAnswer": "Hát theo metronome hoặc gõ tay đếm theo nhịp"
+            },
+            {
+              "id": "72",
+              "question": "Khi đã kiểm soát tốt tiết tấu, bạn sẽ đạt được điều gì?",
+              "options": [
+                "Hát đúng nốt cao",
+                "Hát giống ca sĩ gốc hơn",
+                "Hát chắc nhịp, không bị lỡ lời và thể hiện rõ sự chuyên nghiệp trong từng câu hát",
+                "Không cần nhìn lời khi hát"
+              ],
+              "correctAnswer": "Hát chắc nhịp, không bị lỡ lời và thể hiện rõ sự chuyên nghiệp trong từng câu hát"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Phần 5: rõ lời",
+      "lessons": [
+        {
+          "id": "16",
+          "lessonTitle": "Bài 16: Sức mạnh rõ lời - Cho họ biết bạn là ai",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/17_compress.mp4",
+          "lessonFocus": [
+            "Rõ lời nghĩa là phát âm chính xác để người nghe hiểu từng chữ.",
+            "Rõ lời giúp truyền cảm xúc và cá tính ca sĩ.",
+            "Luyện mở khẩu hình và phát âm từng chữ chuẩn xác.",
+            "Giọng rõ lời thể hiện sự tự tin và chuyên nghiệp trên sân khấu."
+          ],
+          "questions": [
+            {
+              "id": "73",
+              "question": "“Rõ lời” trong hát có nghĩa là gì?",
+              "options": [
+                "Hát to và rõ ràng",
+                "Phát âm chính xác từng chữ, từng âm tiết để người nghe hiểu rõ lời bài hát",
+                "Hát chậm rãi và nhỏ nhẹ",
+                "Hát giống giọng gốc"
+              ],
+              "correctAnswer": "Phát âm chính xác từng chữ, từng âm tiết để người nghe hiểu rõ lời bài hát"
+            },
+            {
+              "id": "74",
+              "question": "Theo Lương Bằng Quang, vì sao cần luyện rõ lời khi hát?",
+              "options": [
+                "Giúp bài hát nghe giống như nói chuyện",
+                "Tạo cảm xúc cho người nghe",
+                "Giúp truyền tải đúng nội dung và cảm xúc bài hát",
+                "Hát to hơn nhạc"
+              ],
+              "correctAnswer": "Giúp truyền tải đúng nội dung và cảm xúc bài hát"
+            },
+            {
+              "id": "75",
+              "question": "Hậu quả khi hát không rõ lời là gì?",
+              "options": [
+                "Hát không đúng tông",
+                "Người nghe không hiểu bạn đang hát gì",
+                "Hát quá to làm vỡ tiếng",
+                "Hát quá nhanh và đúng nhịp"
+              ],
+              "correctAnswer": "Người nghe không hiểu bạn đang hát gì"
+            },
+            {
+              "id": "76",
+              "question": "Bài học gợi ý cách luyện rõ lời như thế nào?",
+              "options": [
+                "Đọc lời bài hát thành nhịp đều",
+                "Luyện phát âm từng chữ kết hợp mở khẩu hình đúng",
+                "Nghe lại bản thu gốc nhiều lần",
+                "Ghi lời bài hát ra giấy"
+              ],
+              "correctAnswer": "Luyện phát âm từng chữ kết hợp mở khẩu hình đúng"
+            },
+            {
+              "id": "77",
+              "question": "Rõ lời tốt sẽ giúp bạn điều gì trong trình diễn?",
+              "options": [
+                "Hát lâu hơn mà không mệt",
+                "Làm chủ sân khấu, truyền tải được nội dung và gây ấn tượng với người nghe",
+                "Dễ lên tông",
+                "Không cần luyện giọng"
+              ],
+              "correctAnswer": "Làm chủ sân khấu, truyền tải được nội dung và gây ấn tượng với người nghe"
+            }
+          ]
+        },
+        {
+          "id": "17",
+          "lessonTitle": "Bài 17: Hát giọng chuẩn - Đừng làm họ giật mình",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/18_compress.mp4",
+          "lessonFocus": [
+            "Giọng chuẩn là kiểm soát tốt cao độ và âm lượng, không phô.",
+            "Lỗi giật mình xuất hiện khi hát quá to, quá cao hoặc lệch tông.",
+            "Luyện với đàn hoặc ứng dụng đo pitch để giữ đúng cao độ.",
+            "Giọng chuẩn giúp biểu cảm trọn vẹn và chuyên nghiệp."
+          ],
+          "questions": [
+            {
+              "id": "78",
+              "question": "“Giọng chuẩn” trong bài học muốn nói đến điều gì?",
+              "options": [
+                "Giọng hát giống ca sĩ chuyên nghiệp",
+                "Giọng vang, khỏe, nhiều kỹ thuật",
+                "Giọng kiểm soát tốt về cao độ, âm lượng và không bị chênh phô",
+                "Giọng có nhiều rung và ngân dài"
+              ],
+              "correctAnswer": "Giọng kiểm soát tốt về cao độ, âm lượng và không bị chênh phô"
+            },
+            {
+              "id": "79",
+              "question": "Lỗi nào khiến người nghe dễ bị “giật mình” nhất khi bạn hát?",
+              "options": [
+                "Hát sai lời",
+                "Hát lệch tone nhẹ",
+                "Hát đột ngột quá to, quá nhỏ hoặc chênh phô (sai nốt) rõ rệt",
+                "Hát quá nhanh"
+              ],
+              "correctAnswer": "Hát đột ngột quá to, quá nhỏ hoặc chênh phô (sai nốt) rõ rệt"
+            },
+            {
+              "id": "80",
+              "question": "Một cách luyện giọng ổn định được Lương Bằng Quang khuyên là gì?",
+              "options": [
+                "Luyện hơi thở với bài thể dục",
+                "Hát ngẫu nhiên theo cảm xúc",
+                "Luyện hát theo nốt đàn hoặc ứng dụng đo pitch để giữ đúng cao độ",
+                "Tập hát theo lời chạy trên màn hình karaoke"
+              ],
+              "correctAnswer": "Luyện hát theo nốt đàn hoặc ứng dụng đo pitch để giữ đúng cao độ"
+            },
+            {
+              "id": "81",
+              "question": "Khi hát bị “phô”, nguyên nhân phổ biến nhất là gì?",
+              "options": [
+                "Hơi thở không đủ",
+                "Không nhớ lời bài hát",
+                "Không kiểm soát được cao độ hoặc không nghe kỹ nhạc",
+                "Giọng quá trầm"
+              ],
+              "correctAnswer": "Không kiểm soát được cao độ hoặc không nghe kỹ nhạc"
+            },
+            {
+              "id": "82",
+              "question": "Hát giọng chuẩn sẽ mang lại điều gì cho người biểu diễn?",
+              "options": [
+                "Có thể lên sân khấu biểu diễn ngay",
+                "Truyền tải được cảm xúc trọn vẹn và tạo ấn tượng chuyên nghiệp",
+                "Không cần luyện tập nữa",
+                "Được người nghe khen vì hát to"
+              ],
+              "correctAnswer": "Truyền tải được cảm xúc trọn vẹn và tạo ấn tượng chuyên nghiệp"
+            }
+          ]
+        },
+        {
+          "id": "18",
+          "lessonTitle": "Bài 18: Công thức nhả chữ - Như trò chơi trẻ con ấy mà…",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/19_compress.mp4",
+          "lessonFocus": [
+            "Nhả chữ là phát âm rõ, đúng thời điểm và nhịp.",
+            "Dễ luyện như trò chơi - chỉ cần tập đúng nhịp.",
+            "Tránh nuốt chữ hoặc mất nhịp khi hát nhanh.",
+            "Luyện đọc chữ theo nhịp rồi hát lại giúp lời sáng và cảm xúc."
+          ],
+          "questions": [
+            {
+              "id": "83",
+              "question": "“Nhả chữ” trong bài học được hiểu là gì?",
+              "options": [
+                "Đọc lời bài hát thật nhanh",
+                "Phát âm từng chữ một cách rõ ràng, đúng thời điểm, đúng nhịp",
+                "Đọc trước lời bài hát trước khi hát",
+                "Ngậm miệng khi hát để tạo âm trầm"
+              ],
+              "correctAnswer": "Phát âm từng chữ một cách rõ ràng, đúng thời điểm, đúng nhịp"
+            },
+            {
+              "id": "84",
+              "question": "Vì sao bài học lại ví “nhả chữ” như “trò chơi trẻ con”?",
+              "options": [
+                "Vì trẻ con thường hát sai nên dễ dạy",
+                "Vì kỹ thuật này đơn giản nếu luyện đúng, chỉ cần tập theo nhịp là làm được",
+                "Vì không cần kỹ thuật cao",
+                "Vì chỉ áp dụng cho người mới học"
+              ],
+              "correctAnswer": "Vì kỹ thuật này đơn giản nếu luyện đúng, chỉ cần tập theo nhịp là làm được"
+            },
+            {
+              "id": "85",
+              "question": "Lỗi thường gặp khi người hát chưa biết “nhả chữ” là gì?",
+              "options": [
+                "Hát chậm hơn nhạc",
+                "Nuốt chữ, mất nhịp hoặc nói không rõ lời",
+                "Hát sai giai điệu",
+                "Hát quá nhẹ"
+              ],
+              "correctAnswer": "Nuốt chữ, mất nhịp hoặc nói không rõ lời"
+            },
+            {
+              "id": "86",
+              "question": "Một bài tập luyện nhả chữ hiệu quả là gì?",
+              "options": [
+                "Đọc rap thật nhanh",
+                "Hát bài hát không cần nhạc",
+                "Đọc từng chữ theo nhịp đều đặn, sau đó hát lại theo đúng nhịp",
+                "Đọc lời bài hát 3 lần rồi ghi nhớ"
+              ],
+              "correctAnswer": "Đọc từng chữ theo nhịp đều đặn, sau đó hát lại theo đúng nhịp"
+            },
+            {
+              "id": "87",
+              "question": "Nhả chữ tốt giúp cải thiện điều gì trong phần trình diễn?",
+              "options": [
+                "Biết ngân dài hơn",
+                "Người nghe hiểu rõ lời và cảm được cảm xúc bài hát",
+                "Tăng âm lượng",
+                "Hát đúng cao độ"
+              ],
+              "correctAnswer": "Người nghe hiểu rõ lời và cảm được cảm xúc bài hát"
+            }
+          ]
+        },
+        {
+          "id": "19",
+          "lessonTitle": "Bài 19: Tập hợp sức mạnh - Tôi sợ nhất bài này",
+          "videoUrl": "https://data4.ikara.co/data/minio/ikara-data/marketing/hoc_hat/20_compress.mp4",
+          "lessonFocus": [
+            "Bài tổng hợp tất cả kỹ thuật: hơi, rõ lời, nhả chữ, giữ nhịp.",
+            "Dễ lộ điểm yếu nếu chưa vững kỹ thuật.",
+            "Chuẩn bị bằng cách luyện từng kỹ thuật nhỏ trước khi ghép toàn bài.",
+            "Hoàn thành tốt bài này đồng nghĩa bạn tự tin biểu diễn trọn vẹn và chuyên nghiệp."
+          ],
+          "questions": [
+            {
+              "id": "88",
+              "question": "“Tập hợp sức mạnh” trong bài học muốn nói đến điều gì?",
+              "options": [
+                "Dùng sức để hát thật to",
+                "Tổng hợp và áp dụng tất cả các kỹ thuật hát đã học vào một bài hoàn chỉnh",
+                "Luyện tập liên tục 8 tiếng một ngày",
+                "Luyện tập cùng một nhóm bạn"
+              ],
+              "correctAnswer": "Tổng hợp và áp dụng tất cả các kỹ thuật hát đã học vào một bài hoàn chỉnh"
+            },
+            {
+              "id": "89",
+              "question": "Vì sao Lương Bằng Quang nói “Tôi sợ nhất bài này”?",
+              "options": [
+                "Vì bài có nốt cao",
+                "Vì bài dài và khó nhớ",
+                "Vì học viên dễ bị lộ điểm yếu nếu chưa kiểm soát tốt các kỹ thuật",
+                "Vì nhạc nền nhanh"
+              ],
+              "correctAnswer": "Vì học viên dễ bị lộ điểm yếu nếu chưa kiểm soát tốt các kỹ thuật"
+            },
+            {
+              "id": "90",
+              "question": "Trong bài học này, người học cần thể hiện điều gì nổi bật nhất?",
+              "options": [
+                "Sức mạnh giọng hát",
+                "Khả năng nhớ lời",
+                "Sự phối hợp giữa hơi thở, rõ lời, nhả chữ và giữ nhịp",
+                "Hát đúng cao độ"
+              ],
+              "correctAnswer": "Sự phối hợp giữa hơi thở, rõ lời, nhả chữ và giữ nhịp"
+            },
+            {
+              "id": "91",
+              "question": "Một cách hiệu quả để chuẩn bị tốt cho bài hát tổng hợp này là gì?",
+              "options": [
+                "Học hát bài đó 10 lần/ngày",
+                "Luyện từng đoạn nhỏ theo từng kỹ thuật, rồi ráp lại toàn bài",
+                "Hát bản gốc mỗi ngày",
+                "Nghe lời bài hát nhiều lần"
+              ],
+              "correctAnswer": "Luyện từng đoạn nhỏ theo từng kỹ thuật, rồi ráp lại toàn bài"
+            },
+            {
+              "id": "92",
+              "question": "Khi bạn hoàn thành tốt bài này, điều đó chứng tỏ điều gì?",
+              "options": [
+                "Bạn đã thuộc bài hát",
+                "Bạn có thể hát cao hơn",
+                "Bạn có thể trình diễn bài hát trọn vẹn, tự tin, kỹ thuật vững vàng",
+                "Bạn đã luyện xong bài khó nhất"
+              ],
+              "correctAnswer": "Bạn có thể trình diễn bài hát trọn vẹn, tự tin, kỹ thuật vững vàng"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

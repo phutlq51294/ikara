@@ -1,0 +1,84 @@
+{
+	"parts": [
+		{
+			"id": 1,
+			"name": "1. Sáo ngân",
+			"image": "practiceBackGround",
+			"description": "Practice with humming flute",
+			"mp3Url": "1-Humming-flute.mp3",
+			"midiUrl": "1.mid"
+		},
+		{
+			"id": 2,
+			"name": "2. Khúc Tháng Tư",
+			"image": "practiceBackGround2",
+			"description": "Practice with humming April",
+			"mp3Url": "2-Humming-April.mp3",
+			"midiUrl": "2.mid"
+		},
+		{
+			"id": 3,
+			"name": "3. Rung Lưỡi Vút Cao",
+			"image": "practiceBackGround",
+			"description": "Tongue trill exercise",
+			"mp3Url": "3-Tongue-trill-high-jump.mp3",
+			"midiUrl": "3.mid"
+		},
+		{
+			"id": 4,
+			"name": "4. Ngân Đều",
+			"image": "practiceBackGround2",
+			"description": "Steady humming practice",
+			"mp3Url": "4-Humming-steady.mp3",
+			"midiUrl": "4.mid"
+		},
+		{
+			"id": 5,
+			"name": "5. Ngân Chuồn Chuồn",
+			"image": "practiceBackGround",
+			"description": "Dragonfly style humming",
+			"mp3Url": "5-Humming-Dragonfly.mp3",
+			"midiUrl": "5.mid"
+		},
+		{
+			"id": 6,
+			"name": "6. Rung Môi Ba Nốt",
+			"image": "practiceBackGround2",
+			"description": "Lip trill with three notes",
+			"mp3Url": "6-Lip-Trill-three-notes.mp3",
+			"midiUrl": "6.mid"
+		},
+		{
+			"id": 7,
+			"name": "7. Luyện Mimimi",
+			"image": "practiceBackGround",
+			"description": "Vowel warmup mimimi",
+			"mp3Url": "7-Vowel-warm-Ups-mimimi.mp3",
+			"midiUrl": "7"
+		},
+		{
+			"id": 8,
+			"name": "8. Khởi Động O-O-O",
+			"image": "practiceBackGround2",
+			"description": "Vowel warmup o-o-o",
+			"mp3Url": "8-Vowel-warm-Ups-o-o-o.mp3",
+			"midiUrl": "8"
+		},
+		{
+			"id": 9,
+			"name": "9. Khởi Động Giai Điệu",
+			"image": "practiceBackGround",
+			"description": "Melody warm up ariel",
+			"mp3Url": "9-Melody-Warm-ups-ariel.mp3",
+			"midiUrl": "9"
+		},
+		{
+			"id": 10,
+			"name": "10. Giai Điệu Vừa Phải",
+			"image": "practiceBackGround2",
+			"description": "Melody warmup moderato",
+			"mp3Url": "10-Melody-warm-ups-moderato.mp3",
+			"midiUrl": "10"
+		}
+	]
+}

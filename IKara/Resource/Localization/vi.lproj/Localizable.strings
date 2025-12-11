@@ -1,0 +1,387 @@
+// MARK: - Common
+"commonTilde" = "〜";
+"okTitle" = "OK";
+"toastNoInternetConnection" = "Not connected to the Internet";
+"toastNoInternetConnectionMessage" = "Please check the connection status and try it again.";
+"toastUsingCellularDataMessage" = "I am currently using mobile communication";
+
+// MARK: - Error
+"communicationErrorTitle" = "Communication error";
+"loginErrorTitle"= "Login error";
+"systemErrorTitle" = "System error";
+"badRequestMessage" = "An error has occurred. (%@)";
+"forbiddenMessage" = "The expiration date of the login has expired. Sorry to trouble you, but please log in again.";
+"unauthorizedMessage" = "Please log in again.";
+"contentNotFoundMessage" = "There is no content. It may have been moved or deleted.";
+"timeoutMessage" = "A communication error occurred. Check the communication environment and try again.";
+"otherErrorMessage" = "An error has occurred. Sorry to trouble you, but please try again after a long time.";
+"messageErrorWhenJoinMutilTime" = "I'm sorry, there is currently an error. Sorry to trouble you, but please try again or wait for a while before trying again.";
+"messageErrorWhenLessonEnd" = "Sorry, this lesson has been held. You can enter the room 10 minutes before the start, so please join us as soon as possible.
+Other lessons are available, so please check them out.";
+"exitLessonButtonText" = "Quit";
+"messsageErrorWhenLessonForceEnd" = "Sorry, this lesson was canceled for convenience. We apologize for any inconvenience to those who have been waiting.";
+"messageLessonPreparingByHost" = "We are currently preparing for the start of the lesson. Please wait for a while until the distribution is ready.";
+"zoomOtherError" = "Lỗi Zoom";
+"messsageZoomOtherError" = "Đã xảy ra lỗi với Zoom. Vui lòng thử lại.";
+"zoomDisconnectedError" = "Zoom đã ngắt kết nối";
+"messsageZoomDisconnectedError" = "Kết nối Zoom đã bị mất. Vui lòng kết nối lại.";
+
+// MARK: - SendUrl
+"unauthorizedTitle" = "Authentication error";
+"errorTitle" = "Error";
+
+// MARK: - Tab
+"lesson" = "Bài học";
+"practiceSinging" = "Luyện thanh";
+"me" = "Tôi";
+"perform" = "Trình diễn";
+"aiChat" = "Nhắn tin AI";
+//MARK: - MeView
+"completedLessons" = "Bài hoàn thành";
+"topOfTheCharts" = "TOP tổng BXH";
+"achievement" = "Thành tích";
+"overview" = "Tổng quan";
+"more" = "Xem thêm";
+
+// MARK: - Login
+"loginWithMobile" = "Đăng nhập với SĐT";
+"loginWithFB" = "Đăng nhập với FB";
+"loginWithGoogle" = "Đăng nhập với Google";
+"loginWithApple" = "Đăng nhập với Apple";
+"loginSubtitle" = "Đăng nhập để trải nghiệm các chức năng hoàn chỉnh";
+"loginTermsPrefix" = "Tiếp tục sử dụng ứng dụng là bạn đồng ý với ";
+"loginTermsPrivacy" = "Chính sách riêng tư";
+"loginTermsAnd" = " và ";
+"loginTermsUsage" = "điều khoản sử dụng của iKara";
+"loginRecentTitle" = "Nhấn vào để Đăng nhập";
+"loginWithOtherAccount" = "Đăng nhập bằng tài khoản khác";
+"loginRecentBadge" = "Gần đây";
+
+// MARK: - Practive
+"basiclevel" = "Cấp cơ bản";
+"introTutorial" = "Quá trình khởi động này giúp bạn nhận biết giọng nói của mình đang vang lên ở đâu, cải thiện cao độ và nới lỏng dây thanh âm.";
+"tutorialTitle" = "Nghe hướng dẫn";
+"practiceResultTitle" = "Điểm số của bạn";
+"practiceResult0" = "Bạn cần luyện thêm – đừng bỏ cuộc nhé!";
+"practiceResult1" = "Bạn đang tiến bộ – luyện tập thêm nào!";
+"practiceResult2" = "Làm tốt lắm – cố gắng thêm nữa nhé!";
+"practiceResult3" = "Xuất sắc – giữ vững phong độ nhé!";
+// MARK: - Settings
+"settings" = "Cài đặt";
+"support" = "Hỗ trợ";
+"reportBug" = "Báo cáo lỗi";
+"cleanup" = "Dọn dẹp";
+"version" = "Phiên bản";
+"account" = "Tài khoản";
+"privacyPolicy" = "Chính sách";
+"cancelAccount" = "Hủy tài khoản";
+"logout" = "Đăng xuất";
+"close" = "Đóng";
+"error" = "Lỗi";
+"loadingLogout" = "Đang đăng xuất...";
+
+// MARK: - Profile
+"editProfile" = "Chỉnh sửa hồ sơ";
+"save" = "Lưu";
+"send" = "Gửi";
+"avatar" = "Ảnh đại diện";
+"displayName" = "Tên hiển thị";
+"status" = "Trạng thái";
+"profilePhoto" = "Ảnh đại diện";
+"takePhoto" = "Chụp ảnh";
+"chooseFromLibrary" = "Chọn ảnh từ thư viện";
+"cancel" = "Hủy";
+"updateFailed" = "Cập nhật thất bại";
+"updatingInfo" = "Đang cập nhật thông tin";
+"nameChangeLimit" = "Bạn vui lòng đợi %d ngày để đổi lại tên khác";
+"enterDisplayName" = "Nhập tên:";
+"enterStatus" = "Nhập trạng thái:";
+"enterPhoneNumber" = "Số điện thoại";
+"defaultIntroText" = "Rất mong mọi người ủng hộ mình nhé";
+
+// MARK: - Practice
+"level1" = "Level 1";
+"level2" = "Level 2";
+"level3" = "Level 3";
+"level4" = "Level 4";
+"level" = "Cấp độ: %@";
+"easy" = "Dễ";
+"medium" = "Trung bình";
+"hard" = "Khó";
+"locked" = "Khóa";
+"start" = "Bắt đầu";
+"hummingSao" = "1. Humming Sáo";
+"hummingThangTu" = "2. Humming Tháng Tư";
+"hummingWithDrum" = "3. Humming với trống";
+"practiceTitle1" = "1. Humming Flute";
+"practiceTitle2" = "2. Humming April";
+"practiceTitle3" = "3. Tongue Trill High Jump";
+"practiceTitle4" = "4. Humming Steady";
+"practiceTitle5" = "5. Humming Dragonfly";
+"practiceTitle6" = "6. Lip Trill Three Notes";
+"practiceTitle7" = "7. Vowel Warm Ups Mimimi";
+"practiceTitle8" = "8. Vowel Warm Ups O-O-O";
+"practiceTitle9" = "9. Melody Warm Ups Ariel";
+"practiceTitle10" = "10. Melody Warm Ups Moderato";
+
+// MARK: - Lessons
+"howToBreathe" = "Lấy hơi bằng gì?";
+"breatheQuickAndMuch" = "Lấy hơi nhanh và nhiều";
+"breathingStandard" = "Cách lấy hơi đúng chuẩn";
+"lessonPart1" = "Phần 1: Đổ xăng đầy bình - lấy hơi";
+"lessonPart2" = "Phần 2: Tăng tốc - giọng hát bất trị";
+"lessonPart3" = "Phần 3: Chơi với nhạc nền";
+"lessonPart4" = "Phần 4: Theo chắc nhạc";
+"lessonPart5" = "Phần 5: Rõ lời";
+"lesson1" = "Hát không có hơi hám - Không xăng, sao mà chạy";
+"lesson2" = "Nhanh và nhiều - Hát mà cũng làm biếng thì…";
+"lesson3" = "Xài mát tay - Giọng ấm, dày và đầy!";
+"lesson4" = "Đẹp từ gốc tới ngọn - Cái tướng phải sang";
+"lesson5" = "Con đường tắt - Âm nhạc tư duy khái niệm mới";
+"lesson6" = "Rồ ga - Điều khiển giọng hát bất trị";
+"lesson7" = "Lên dây đàn - Miệng là nhạc cụ dễ xài";
+"lesson8" = "Nghệ sĩ mô phỏng - Máu nghệ sĩ có trong bạn không?";
+"lesson9" = "Đi tìm đường ray - Không dám hát nhạc sống?";
+"lesson10" = "Nhạc theo bạn ? SAI - Bám víu vào chữ Karaoke!";
+"lesson11" = "Nhớ giữ nhịp - Bên trong nhạc nền có gì?";
+"lesson12" = "Nhớ đếm nhịp - Nhạc đơn giản hơn bạn nghĩ";
+"lesson13" = "Nhớ nghe giai điệu - Làm thành thói quen đi";
+"lesson14" = "Nhớ trường đoạn - Bạn đủ tự tin lên sân khấu rồi";
+"lesson15" = "Nhớ chắc tiết tấu - Hát chắc và sạch";
+"lesson16" = "Sức mạnh rõ lời - Cho họ biết bạn là ai";
+"lesson17" = "Hát giọng chuẩn - Đừng làm họ giật mình";
+"lesson18" = "Công thức nhả chữ - Như trò chơi trẻ con ấy mà…";
+"lesson19" = "Tập hợp sức mạnh - Tôi sợ nhất bài này";
+
+// MARK: - Perform
+"nguoiLaThangQua" = "Người Lạ Tháng Qua";
+"performanceCount" = "%@ Trình diễn";
+"performanceCountShort" = "1.2k Trình diễn";
+
+// MARK: - AI Chat
+"aiChatTitle" = "AI Chat";
+
+// MARK: - OTP
+"loginWithPhone" = "Đăng nhập bằng số điện thoại";
+"verifyPhone" = "Xác thực số điện thoại";
+"enterOTP" = "Nhập mã OTP từ tin nhắn";
+"enterPhoneForOTP" = "Bạn nhập số điện thoại để chúng tôi gửi mã xác thực";
+"sendOTP" = "GỬI OTP";
+"resendOTP" = "Gửi lại";
+"pleaseWait" = "Vui lòng chờ ";
+"toGetOTP" = " để lấy lại mã xác thực";
+"verifying" = "Đang xác thực...";
+"sendingOTP" = "Đang gửi OTP...";
+"authenticationInfo" = "Thông tin xác thực:";
+"phoneNumber" = "Số điện thoại: %@";
+"userID" = "User ID: %@";
+"accessToken" = "Access Token: %@...";
+"authenticationSuccess" = "Xác thực thành công!";
+"processingLogin" = "Đang xử lý đăng nhập...";
+
+// MARK: - Dialog
+"reminder" = "Nhắc nhở";
+"logoutConfirm" = "Bạn muốn đăng xuất tài khoản?";
+"cancelLessonConfirm" = "Bạn chắc chắn muốn huỷ bài\nkhông?";
+"no" = "Không";
+"confirm" = "Xác nhận";
+"trackingPermission" = "Yêu cầu quyền theo dõi";
+"trackingPermissionMessage" = "Để đăng nhập bằng Facebook, vui lòng cấp quyền theo dõi (ATT) cho ứng dụng trong phần Cài đặt.";
+"install" = "Cài đặt";
+"userCancelledFacebook" = "Người dùng đã huỷ đăng nhập Facebook";
+"noAccessToken" = "Không lấy được access token";
+"googleNotConfigured" = "Google Sign-In chưa được cấu hình. Vui lòng kiểm tra Info.plist";
+"loginFailed" = "Đăng nhập thất bại";
+"noIdToken" = "Không lấy được ID Token";
+"previewUserName" = "Hoàng Yến JP";
+
+// MARK: - Cleanup
+"cleanupTitle" = "Dọn dẹp";
+"junkFiles" = "Tập tin rác";
+"beatFiles" = "Tập tin nhạc beat";
+"unprocessedRecordings" = "Bài thu chưa xử lý";
+"deleteButton" = "Xóa";
+
+// MARK: - Report Bug
+"reportBugTitle" = "Báo cáo lỗi";
+"beatBug" = "Lỗi beat nhạc";
+"appBug" = "Lỗi ứng dụng";
+"securityBug" = "Lỗi bảo mật";
+"otherBug" = "Khác";
+"detailedDescription" = "Mô tả chi tiết";
+"enterContent" = "Nhập nội dung...";
+"sendButton" = "Gửi";
+
+// MARK: - Cancel Account
+"cancelAccountTitle" = "Hủy tài khoản của tôi";
+"cancelAccountHeader" = "Để thực hiện Hủy tài khoản, bạn phải chấp nhận và từ bỏ các nội dung sau:";
+"cancelAccountOption1Title" = "Từ bỏ quyền, lợi ích và tài sản";
+"cancelAccountOption1Detail" = "Bạn đã sử dụng các quyền, lợi ích và tài sản liên quan đến tài khoản (iCoin, quà tặng, Cup v.v...). Khi bạn yêu cầu hủy tài khoản, tất cả những quyền, lợi ích và tài sản trong tài khoản đó được coi là bị từ bỏ.";
+"cancelAccountOption2Title" = "Từ bỏ các tác phẩm và danh tính";
+"cancelAccountOption2Detail" = "Huỷ tài khoản nghĩa là bạn xác nhận từ bỏ danh tính và nội dung bạn tạo ra bởi tài khoản này bao gồm bài thu, bài thu riêng tư, bài thu nhập, các bình luận, tương tác, v.v..";
+"cancelAccountOption3Title" = "Tách tài khoản khỏi các ứng dụng, trang web khác";
+"cancelAccountOption3Detail" = "Tài khoản này sẽ bị hủy cấp phép đăng nhập hoặc hủy liên kết với các ứng dụng, trang web có liên quan khác.";
+"cancelAccountOption4Title" = "Trong thời hạn 30 ngày kể từ ngày huỷ, nếu bạn đăng nhập bằng tài khoản này, việc huỷ tài khoản sẽ tự động vô hiệu hoá";
+"cancelAccountOption5Title" = "Bạn là người chịu hoàn toàn trách nhiệm về những hậu quả xảy ra từ việc huỷ tài khoản                ";
+"cancelAccountNextButton" = "Tiếp theo";
+"cancelAccountStep2Title" = "Lời nhắc nhở quan trọng";
+"cancelAccountStep2Notice" = "Trong thời hạn 30 ngày kể từ ngày huỷ, nếu bạn đăng nhập bằng tài khoản này, việc huỷ tài khoản sẽ tự động vô hiệu hoá.";
+"cancelAccountStep2Note" = "*Lưu ý";
+"cancelAccountStep2Detail1" = "- Tất cả thông tin cá nhân và lịch sử trong tài khoản bị hủy là không thể truy xuất được.";
+"cancelAccountStep2Detail2" = "- Những người liên hệ với bạn sẽ không thể liên lạc với bạn qua tài khoản này.";
+"cancelAccountStep2Detail3" = "- Mọi quyền, lợi ích và tài sản còn lại chưa được sử dụng hết trong tài khoản này đều sẽ bị vô hiệu hóa và không được hoàn trả tương ứng.";
+"cancelAccountStep2Detail4" = "- Mọi cấp bậc, điểm, v.v... mà bạn đã tích lũy đều bị vô hiệu hóa và không truy xuất được.";
+"cancelAccountStep2Detail5" = "- Mọi thông tin tương tác, bài thu, v.v... mà bạn đã tạo ra và tích lũy được trước đó đều bị vô hiệu hóa và không truy xuất được.";
+"cancelAccountStep2Detail6" = "- Mọi phần thưởng Cup, quà tặng, iCoin, v.v... đều bị vô hiệu hóa";
+"cancelAccountStep2Detail7" = "- Mọi thẻ ngân hàng hoặc dịch vụ thanh toán/rút tiền được liên kết với ứng dụng sẽ không sẽ không áp dụng thanh toán/rút tiền đối với tài khoản này.";
+"cancelAccountStep2Detail8" = "- Đối với bất kỳ dịch vụ của bên thứ ba khác mà bạn sử dụng cho phép đăng nhập hoặc sử dụng sau khi liên kết tài khoản iKara, bạn sẽ không thể đăng nhập, sử dụng lại thông qua tài khoản này, hoặc tiếp tục sử dụng dịch vụ từ các bên thứ ba đó, và mọi bản ghi sẽ không truy xuất được.";
+"cancelAccountStep2ConfirmButton" = "Xác nhận";
+"cancelAccountStep2Description" = "Việc hủy tài khoản là hành động không thể hoàn tác, bạn phải tự mình sao lưu thông tin và dữ liệu liên quan đến tài khoản này. Bên cạnh đó, bạn sẽ chịu trách nhiệm cho những hậu quả sau:";
+
+// MARK: - Delete Account
+"processingDeleteAccount" = "Đang xử lý hủy tài khoản...";
+"deleteAccountError" = "Có lỗi xảy ra khi hủy tài khoản. Vui lòng thử lại sau.";
+"ok" = "OK";
+
+// MARK: - Onboarding
+"onboardingContinue" = "Tiếp tục";
+"onboardingGenreTitle" = "Dòng nhạc bạn ưu thích";
+"onboardingGenreDescription" = "Hãy chọn dòng nhạc mà bạn có thể hát tốt nhất";
+"onboardingTargetTitle" = "Mục tiêu của bạn khi học hát?";
+"onboardingTargetDescription" = "Câu hỏi này giúp iKara đồng hành cùng bạn tốt hơn để đạt được mục tiêu";
+"onboardingGenreFolk" = "Nhạc dân gian";
+"onboardingGenreClassical" = "Nhạc cổ điển";
+"onboardingGenreRed" = "Nhạc đỏ";
+"onboardingGenreYellow" = "Nhạc vàng (Bolero)";
+"onboardingGenrePop" = "Nhạc trẻ";
+"onboardingGenreRevolutionary" = "Nhạc cách mạng";
+"onboardingGenreCountryside" = "Nhạc quê hương";
+"onboardingTargetEntertainment" = "Để giải trí";
+"onboardingTargetCompose" = "Sáng tác bài hát";
+"onboardingTargetCommunity" = "Giao lưu kết nối cộng đồng";
+"onboardingTargetRhythm" = "Hát đúng nhịp, đúng tông";
+"onboardingTargetOther" = "Khác";
+
+// MARK: - Lesson Questions UI
+"answerQuestions" = "Trả lời câu hỏi";
+"noQuestionsForLesson" = "Không có câu hỏi cho bài học này";
+"goBack" = "Quay lại";
+"complete" = "Hoàn thành";
+"backToLesson" = "Quay lại bài học";
+"perfectScoreMessage" = "Chúc mừng ca sĩ đạt số điểm tuyệt đối kiến thức của bạn thật sâu rộng";
+"goodScoreMessage" = "Rất tốt! Bạn có kiến thức vững chắc.";
+"averageScoreMessage" = "Khá tốt! Ôn tập để cải thiện thêm.";
+"needPracticeMessage" = "Bạn cần luyện tập thêm. Hãy tiếp tục cố gắng!";
+"lessonProgress" = "Tiến độ bài học: %d%%";
+"exitedPractice" = "Đã thoát luyện tập";
+
+// MARK: - Pitch Range
+"showHighestAndLowestNotes" = "Hãy thể hiện nốt cao nhất và thấp nhất trong giọng hát của bạn";
+"tryAgain" = "Thử lại";
+"selectVoiceType" = "Chọn loại giọng hát";
+"selectVoiceTypeForAccuracy" = "Chọn loại giọng của bạn trước để có kết quả chính xác hơn";
+"voiceTypeMale" = "Giọng nam";
+"voiceTypeFemale" = "Giọng nữ";
+"voiceTypeMaleSubtitle" = "Giọng nam có âm sắc ấm và dày, phù hợp với nhiều thể loại nhạc trữ tình.";
+"voiceTypeFemaleSubtitle" = "Giọng nữ sáng và cao, dễ nổi bật trong các đoạn cao trào.";
+"voiceTypeMaleRange" = "Quãng tham khảo: A2 - D4";
+"voiceTypeFemaleRange" = "Quãng tham khảo: A3 - D5";
+"measureVoiceRange" = "Đo quãng giọng";
+"measureVoiceRangeDescription" = "Hát trong 15 giây để tìm nốt thấp nhất và cao nhất phù hợp với bạn.";
+"voiceRangeNotDetected" = "Không phát hiện được quãng giọng. Vui lòng thử lại.";
+"selectVoiceTypeToStart" = "Chọn loại giọng của bạn để bắt đầu.";
+"startingMicrophone" = "Đang khởi động microphone...";
+"singNaturallyFor15Seconds" = "Hát tự nhiên trong 15 giây. Bạn có thể dừng thủ công khi muốn.";
+"processingVoiceRange" = "Đang xử lý kết quả quãng giọng...";
+"notEnoughData" = "Không đủ dữ liệu. Vui lòng thử lại và hát rõ ràng hơn.";
+"voiceRangeCompleted" = "Hoàn tất! Quãng giọng khoảng %@.";
+"selectVoiceTypeDescription" = "Chọn loại giọng của bạn trước để có kết quả chính xác hơn.";
+
+// MARK: - Practice
+"currentStars" = "Sao hiện tại:";
+"enterScore" = "Nhập điểm (0-100):";
+"score" = "Điểm: %d";
+"starRequirements" = "Yêu cầu sao:";
+"starRequirement1" = "• 30-59 điểm: 1 sao";
+"starRequirement2" = "• 60-89 điểm: 2 sao";
+"starRequirement3" = "• 90-100 điểm: 3 sao";
+
+// MARK: - Profile Edit
+"enterName" = "Nhập tên";
+"addStatus" = "Thêm trạng thái";
+"closeButton" = "Đóng";
+"enterNamePlaceholder" = "Nhập tên";
+"enterStatusPlaceholder" = "Nhập trạng thái";
+"uploadingImage" = "Đang tải ảnh lên...";
+"userIdPrefix" = "ID: %@";
+"characterCountFormat" = "%d/%d";
+"completedQuestionsMessage" = "Bạn đã hoàn thành 5 câu hỏi với %d điểm. Tiếp tục luyện tập để tiến bộ hơn nữa nhé!";
+"nextQuestion" = "Câu hỏi tiếp";
+"voiceRangeApproximately" = "Quãng giọng khoảng %@.";
+"focusPointsForThisSession" = "Điểm tập trung cho buổi tập này:";
+"lessonNumberFormat" = "Bài học %d";
+"genderMale" = "Nam";
+"genderFemale" = "Nữ";
+
+// MARK: - OTP Login
+"pleaseEnterPhoneNumber" = "Vui lòng nhập số điện thoại";
+"invalidPhoneNumber" = "Số điện thoại không hợp lệ";
+"processingPreviousRequest" = "Đang xử lý yêu cầu trước đó";
+"verificationIDNotFound" = "Không tìm thấy ID xác thực";
+"pleaseEnterOTP" = "Vui lòng nhập mã OTP";
+"loginResultNotFound" = "Không tìm thấy kết quả đăng nhập";
+"incorrectOTP" = "Mã OTP không đúng";
+"accessTokenNotFound" = "Không tìm thấy access token";
+"pleaseWaitBeforeResend" = "Vui lòng đợi %@ trước khi gửi lại OTP";
+"deviceBlockedTooManyRequests" = "Thiết bị đã bị tạm khóa do quá nhiều yêu cầu. Vui lòng thử lại sau 5 phút.";
+"tooManyRequests" = "Quá nhiều yêu cầu. Vui lòng thử lại sau 5 phút.";
+"networkError" = "Lỗi mạng. Vui lòng kiểm tra kết nối của bạn";
+"verificationCodeExpired" = "Mã xác thực đã hết hạn. Vui lòng gửi lại OTP";
+"sessionExpired" = "Phiên đăng nhập đã hết hạn. Vui lòng thử lại";
+"otpMustBe6Digits" = "Mã OTP phải có 6 chữ số";
+"errorGettingAccessToken" = "Lỗi khi lấy access token: %@";
+"volume" = "Âm lượng";
+
+// MARK: Luyện thở
+"breath" = "Luyện thở";
+"practiceBreath" = "Luyện hơi thở";
+"practiceBreathWith" = "Tập thở với";
+"createSoundAndKeepIn" = "Tạo âm \"%@\" và duy trì trong ";
+"second" = "%@s";
+"maintain" = "duy trì";
+"stableVolume" = "âm lượng ổn định";
+
+"rhythm" = "Luyện nhịp";
+"tapToStart" = "Nhấn để bắt đầu";
+"tap" = "Nhấn";
+"rhythmPerfect" = "Đúng nhịp";
+"rhythmEarly" = "Sớm nhịp";
+"rhythmLate" = "Chậm nhịp";
+"rhythmMissed" = "Lỡ nhịp";
+"rhythmRest" = "Nghỉ ngơi";
+"rhythmBasicTitle" = "Luyện nhịp điệu cơ bản";
+"trySinging" = "Hát thử";
+"restart" = "Bắt đầu lại";
+"conclude" = "Kết thúc";
+"yourScore" = "Điểm số của bạn";
+"needToTryHarder" = "Bạn cần cố gắng để tốt hơn!";
+"rhythmWellDone" = "Làm tốt lắm!";
+"rhythmTryAgain" = "Cố lên! Bạn có thể làm tốt hơn!";
+"nextLession" = "Bài tập tiếp theo";
+"letStart" = "Hãy bắt đầu nào!";
+"rhythmIntroSkipMessage" = "Bỏ qua nhấn khi bạn thấy \nbiểu tượng nghỉ";
+"rhythmIntroUnderstood" = "Đã hiểu";
+
+"sendReportBug" = "Gửi thông tin lỗi thành công";
+"logoutTitle" = "Bạn chắc chắn muốn đăng xuất không?";
+"noInternetConnection" = "Có lỗi xảy ra! Vui lòng kiểm tra lại\nkết nối internet của bạn!";
+"recordAgain" = "Thu lại";
+"exit" = "Thoát";
+"doYouWantToRestart" = "Bạn chắc chắn muốn bắt đầu lại không?";
+"doYouWantToExit" = "Bạn chắc chắn muốn thoát không?";
+"decline" = "Từ chối";
+"agree" = "Đồng ý";
+"requestAccessMic" = "\"%@\" muốn truy cập micro";
+"microphonePermission" = "Để thu âm, hãy cho phép truy cập vào microphone của bạn";
+
+"notificationChangeName" = "Mỗi lần đổi tên cách nhau 30 ngày";
