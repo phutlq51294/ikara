@@ -11,6 +11,7 @@ struct HomeView: View {
     @State private var showEditProfile = false
     @State private var editProfileViewModel: EditProfileViewModel?
     @State private var meViewModel = MeViewModel()
+    @State private var showAIChat = false
     
     var body: some View {
         ZStack {
@@ -32,11 +33,39 @@ struct HomeView: View {
                 date: $viewModel.publishDate
             )
             
-            // Popup cập nhật phiên bản
             DialogNewVersion(
                 isPresented: $viewModel.shouldShowDialogVersion,
                 storeUrl: $viewModel.storeUrl
             )
+            
+            if viewModel.showNewFeatures {
+                FloatingAIButton(showAIChat: $showAIChat)
+                    .zIndex(999)
+            }
+        }
+        .sheet(isPresented: $showAIChat) {
+            NavigationView {
+                AiChatView()
+                    .navigationBarTitleDisplayMode(.inline)
+                    .navigationBarItems(
+                        leading: Text(Localization.aiChatTitle.localizedString)
+                            .font(.roboto(.bold, size: 18.h))
+                            .foregroundColor(.white),
+                        trailing: Button(action: {
+                            showAIChat = false
+                        }) {
+                            Image(systemName: "xmark.circle.fill")
+                                .font(.system(size: 24.w))
+                                .foregroundColor(.gray)
+                        }
+                    )
+                    .background(
+                        NavigationConfigurator { nav in
+                            nav.navigationBar.barTintColor = UIColor.black
+                            nav.navigationBar.isTranslucent = false
+                        }
+                    )
+            }
         }
     }
     
@@ -68,7 +97,6 @@ struct HomeView: View {
     }
 }
 
-// MARK: - UITabBarController Wrapper
 struct TabBarControllerWrapper: UIViewControllerRepresentable {
     @Binding var selection: TabItem
     @Binding var hideTabbar: Bool
@@ -87,7 +115,6 @@ struct TabBarControllerWrapper: UIViewControllerRepresentable {
         }
         tabBarController.tabBar.isHidden = true // Ẩn UITabBar vì dùng custom overlay
         
-        // Tạo các view controllers cho từng tab
         let lessonVC = UIHostingController(
             rootView: NavigationContainer {
                 LessonsView()
@@ -128,8 +155,6 @@ struct TabBarControllerWrapper: UIViewControllerRepresentable {
             }
         )
         
-        // Set view controllers theo thứ tự TabItem.rawValue
-        // TabItem: lesson(0), pratice(1), perform(2), breath(3), rhythm(4)
         tabBarController.viewControllers = [
             lessonVC,      // .lesson (0)
             practiceVC,    // .pratice (1)
@@ -138,17 +163,14 @@ struct TabBarControllerWrapper: UIViewControllerRepresentable {
             rhythmVC       // .rhythm (4)
         ]
         
-        // Set selected index ban đầu
         tabBarController.selectedIndex = selection.rawValue
         
-        // Set delegate để theo dõi thay đổi tab
         tabBarController.delegate = context.coordinator
         
         return tabBarController
     }
     
     func updateUIViewController(_ tabBarController: UITabBarController, context: Context) {
-        // Cập nhật selected index khi selection thay đổi
         if tabBarController.selectedIndex != selection.rawValue {
             tabBarController.selectedIndex = selection.rawValue
         }
@@ -166,11 +188,112 @@ struct TabBarControllerWrapper: UIViewControllerRepresentable {
         }
         
         func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-            // Cập nhật selection khi user tap tab
             if let index = tabBarController.viewControllers?.firstIndex(of: viewController),
                let tabItem = TabItem(rawValue: index) {
                 parent.selection = tabItem
             }
+        }
+    }
+}
+
+struct FloatingAIButton: View {
+    @State private var position = CGPoint(x: ScreenUtils.width - 80.w, y: ScreenUtils.height - 200.h)
+    @State private var isDragging = false
+    @Binding var showAIChat: Bool
+    
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(
+                    RadialGradient(
+                        gradient: Gradient(colors: [
+                            ColorDefine.blue19A4FA.color.opacity(0.3),
+                            Color.clear
+                        ]),
+                        center: .center,
+                        startRadius: 5,
+                        endRadius: 35
+                    )
+                )
+                .frame(width: 70.w, height: 70.w)
+                .blur(radius: 5)
+            
+            Circle()
+                .fill(
+                    LinearGradient(
+                        gradient: Gradient(colors: [
+                            ColorDefine.blue19A4FA.color,
+                            ColorDefine.blue19A4FA.color.opacity(0.8)
+                        ]),
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .frame(width: 60.w, height: 60.w)
+                .shadow(color: Color.black.opacity(0.3), radius: 8.w, x: 0, y: 4.h)
+            
+            VStack(spacing: 2.h) {
+                Image(systemName: "brain.head.profile")
+                    .font(.system(size: 24.w, weight: .semibold))
+                    .foregroundColor(.white)
+                Text("AI")
+                    .font(.system(size: 10.w, weight: .bold))
+                    .foregroundColor(.white)
+            }
+        }
+        .scaleEffect(isDragging ? 1.1 : 1.0)
+        .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isDragging)
+        .position(position)
+        .gesture(
+            DragGesture()
+                .onChanged { value in
+                    isDragging = true
+                    position = value.location
+                }
+                .onEnded { value in
+                    isDragging = false
+                    snapToEdge()
+                }
+        )
+        .onTapGesture {
+            if !isDragging {
+                showAIChat = true
+            }
+        }
+    }
+    
+    private func snapToEdge() {
+        let screenWidth = ScreenUtils.width
+        let screenHeight = ScreenUtils.height
+        let padding: CGFloat = 40.w
+        
+        var newX = position.x
+        var newY = position.y
+        
+        if position.x < screenWidth / 2 {
+            newX = padding
+        } else {
+            newX = screenWidth - padding
+        }
+        
+        newY = max(padding + 50.h, min(screenHeight - padding - 90.h, newY))
+        
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+            position = CGPoint(x: newX, y: newY)
+        }
+    }
+}
+
+struct NavigationConfigurator: UIViewControllerRepresentable {
+    var configure: (UINavigationController) -> Void = { _ in }
+    
+    func makeUIViewController(context: Context) -> UIViewController {
+        UIViewController()
+    }
+    
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
+        if let nav = uiViewController.navigationController {
+            configure(nav)
         }
     }
 }

@@ -1,0 +1,98 @@
+{
+  "greetings": [
+    {
+      "keywords": ["xin chào", "hello", "hi", "chào", "hey"],
+      "responses": [
+        "Xin chào! 👋 Tôi là AI Vocal Coach, trợ lý thanh nhạc của bạn.\n\nTôi có thể giúp bạn cải thiện kỹ năng ca hát, từ kỹ thuật hát cao, luyện thanh, hơi thở cho đến vibrato.\n\nBạn đang gặp khó khăn gì trong việc luyện tập ca hát? Hãy chia sẻ với tôi nhé! 😊",
+        "Chào bạn! 🎵 Rất vui được gặp bạn!\n\nTôi là AI Vocal Coach chuyên về thanh nhạc. Tôi sẽ giúp bạn:\n• Cải thiện giọng hát\n• Học kỹ thuật mới\n• Giải đáp thắc mắc\n• Luyện tập hiệu quả\n\nBạn muốn bắt đầu từ đâu? 🎤",
+        "Hello! 🌟 Tôi là trợ lý AI chuyên về ca hát.\n\nDù bạn mới bắt đầu hay đã có kinh nghiệm, tôi sẽ đồng hành cùng bạn trên hành trình phát triển giọng hát!\n\nHãy hỏi tôi bất cứ điều gì nhé! 💪"
+      ]
+    }
+  ],
+  "high_notes": [
+    {
+      "keywords": ["cao", "hát cao", "nốt cao", "lên cao"],
+      "responses": [
+        "Để hát được những nốt cao một cách tự nhiên:\n\n🎵 **Kỹ thuật cơ bản:**\n• Thở từ bụng (diaphragm), không từ vai\n• Giữ cổ họng thư giãn\n• Tưởng tượng âm thanh đi lên đầu\n• Mở miệng đủ rộng\n\n💪 **Bài tập hàng ngày:**\n• Leo thang âm từ thấp lên cao\n• Luyện với âm \"Ah\" hoặc \"Ee\"\n• Bắt đầu 15 phút/ngày\n\n⚠️ **Lưu ý:**\nĐừng ép giọng! Nếu đau cổ họng, hãy nghỉ ngay.\n\nBạn muốn tôi hướng dẫn chi tiết hơn không?",
+        "Hát cao không khó như bạn nghĩ! 🎶\n\n**Bí quyết:**\n1. **Head voice** - Chuyển từ chest voice sang head voice\n2. **Mixed voice** - Kết hợp cả hai register\n3. **Support** - Hơi thở từ bụng, không ép cổ\n4. **Placement** - Tưởng tượng âm thanh ở mũi/trán\n\n**Lỗi thường gặp:**\n❌ Căng cổ họng\n❌ Nhấc vai khi thở\n❌ Đẩy giọng bằng cổ\n\n✅ Thay vào đó: Thư giãn và để hơi thở làm việc!\n\nThử luyện từ từ, mỗi ngày tăng lên 1 nốt nhé!",
+        "Tips hát cao từ chuyên gia! 🌟\n\n**Bước 1: Khởi động**\n• Humming 5 phút\n• Lip trills từ thấp lên cao\n• Sirens (ngân nga như còi)\n\n**Bước 2: Kỹ thuật**\n• Giữ cổ họng như khi ngáp\n• Thở sâu từ bụng\n• Không nhíu mày hay căng mặt\n\n**Bước 3: Thực hành**\n• Bắt đầu từ comfortable range\n• Từ từ đẩy lên 1-2 nốt\n• Nghỉ ngơi giữa các lần\n\nKiên trì 2-3 tháng sẽ thấy tiến bộ rõ rệt! 💪"
+      ]
+    }
+  ],
+  "vocal_training": [
+    {
+      "keywords": ["luyện thanh", "luyện tập", "bài tập", "warm up", "training"],
+      "responses": [
+        "Luyện thanh đúng cách là nền tảng! 🎤\n\n**Quy trình hiệu quả:**\n\n🔸 **Khởi động (5-10 phút):**\n• Humming nhẹ nhàng\n• Lip trills\n• Massage cổ và vai\n\n🔸 **Luyện chính (20-30 phút):**\n• Bài tập thang âm\n• Arpeggios\n• Thực hành bài hát\n\n🔸 **Nguội giọng (5 phút):**\n• Humming từ cao xuống thấp\n\n📅 **Lịch trình:**\n• 5-6 ngày/tuần\n• 30-45 phút/buổi\n• Nghỉ 1-2 ngày phục hồi\n\n💡 Ghi âm lại để nghe và so sánh tiến bộ nhé!",
+        "Chương trình luyện thanh chuẩn cho người mới! 🎵\n\n**Tuần 1-2: Nền tảng**\n• Học thở bụng đúng cách\n• Luyện pitch accuracy\n• Warm-up exercises cơ bản\n\n**Tuần 3-4: Phát triển**\n• Mở rộng vocal range\n• Luyện các bài hát đơn giản\n• Cải thiện tone quality\n\n**Tuần 5-8: Tiến bộ**\n• Học kỹ thuật nâng cao\n• Thử các thể loại khác nhau\n• Biểu diễn trước người khác\n\n**Golden Rules:**\n✅ Luyện đều đặn\n✅ Không luyện khi ốm\n✅ Uống đủ nước\n✅ Nghỉ ngơi đầy đủ",
+        "5 bài tập luyện thanh mỗi ngày! 💪\n\n**1. Humming (5 phút)**\nNgân nga với miệng khép, môi rung nhẹ\n\n**2. Lip Trills (3 phút)**\nThổi môi như tiếng ngựa, lên xuống thang âm\n\n**3. Sirens (3 phút)**\nNgân nga từ thấp lên cao như còi báo động\n\n**4. Scales (10 phút)**\nHát thang âm Do-Re-Mi-Fa-Sol-Fa-Mi-Re-Do\n\n**5. Arpeggios (5 phút)**\nHát các hợp âm phân tán\n\n**Pro tip:** Luyện vào buổi sáng hoặc chiều, tránh khi vừa thức dậy!"
+      ]
+    }
+  ],
+  "breathing": [
+    {
+      "keywords": ["hơi", "thở", "breath", "breathing"],
+      "responses": [
+        "Hơi thở là nền tảng của ca hát! 💨\n\n✨ **Lợi ích:**\n• Giữ nốt dài hơn\n• Giọng mạnh mẽ, ổn định\n• Không mệt khi hát\n\n🫁 **Kỹ thuật Diaphragm:**\n\n1️⃣ **Thở vào:**\n• Đặt tay lên bụng\n• Hít sâu qua mũi\n• Bụng phình ra\n• Vai không nhấc lên\n\n2️⃣ **Giữ hơi:**\n• Giữ 3-5 giây\n• Bụng vẫn căng\n\n3️⃣ **Thở ra:**\n• Chậm và đều qua miệng\n• Kiểm soát luồng hơi\n\n🎯 **Bài tập:**\nThở 4 nhịp - Giữ 4 - Thở ra 8\nLặp lại 10 lần/ngày\n\nPhần Breath trong app có bài tập chi tiết đó!",
+        "Breathing techniques cho ca sĩ! 🌬️\n\n**Tại sao quan trọng?**\n• Fuel cho giọng hát\n• Kiểm soát volume\n• Tạo power và resonance\n• Giảm căng thẳng\n\n**3 loại thở:**\n\n1️⃣ **Chest breathing** (Thở ngực)\n❌ Không tốt cho ca hát\n\n2️⃣ **Shoulder breathing** (Thở vai)\n❌ Gây căng thẳng\n\n3️⃣ **Diaphragmatic breathing** (Thở bụng)\n✅ ĐÚNG! Sử dụng cơ hoành\n\n**Test đơn giản:**\nNằm ngửa, đặt sách lên bụng. Khi thở, sách phải nâng lên!\n\nLuyện mỗi ngày 10 phút, sau 2 tuần sẽ thành thói quen!",
+        "Master breathing = Master singing! 💪\n\n**Common mistakes:**\n❌ Thở nông từ ngực\n❌ Nhấc vai khi hít vào\n❌ Thở ra quá nhanh\n❌ Giữ hơi quá lâu\n\n**Correct technique:**\n✅ Thở sâu từ bụng\n✅ Vai/ngực thư giãn\n✅ Thở ra kiểm soát\n✅ Hít đủ không quá đầy\n\n**Advanced exercises:**\n\n1. **Straw phonation**\nThổi qua ống hút khi phát âm\n\n2. **Dog panting**\nThở nhanh như chó, tập support\n\n3. **Extended notes**\nGiữ nốt dài nhất có thể\n\nMục tiêu: 20-30 giây cho 1 hơi thở tốt!"
+      ]
+    }
+  ],
+  "vibrato": [
+    {
+      "keywords": ["vibrato", "rung giọng", "rung", "dao động"],
+      "responses": [
+        "Vibrato là \"linh hồn\" của giọng hát! 🎶\n\n**Vibrato là gì?**\nDao động nhẹ nhàng, đều đặn của cao độ, tạo âm thanh ấm áp.\n\n🎵 **Đặc điểm tốt:**\n• Tần số: 5-7 lần/giây\n• Biên độ nhỏ\n• Tự nhiên, không ép\n\n💫 **Cách phát triển:**\n\n1️⃣ **Nền tảng:**\n• Cổ họng thư giãn hoàn toàn\n• Hơi thở ổn định\n• Support tốt từ cơ hoành\n\n2️⃣ **Bài tập:**\n• Hát nốt dài 4 giây\n• Thư giãn dần\n• Để giọng \"rung\" tự nhiên\n• Tập với âm \"Ah\" hoặc \"Oh\"\n\n⚠️ Vibrato KHÔNG thể ép! Nó là kết quả của kỹ thuật đúng. Hãy kiên nhẫn!",
+        "Unlock vibrato trong 8 tuần! 🔓\n\n**Tuần 1-2: Thư giãn**\nHọc cách thả lỏng cổ họng hoàn toàn\n\n**Tuần 3-4: Steady tone**\nLuyện giữ nốt dài không rung\n\n**Tuần 5-6: Wobble**\nBắt đầu thấy giọng rung tự nhiên\n\n**Tuần 7-8: Control**\nKiểm soát vibrato bật/tắt\n\n**Myths vs Facts:**\n❌ Myth: Rung cổ họng để tạo vibrato\n✅ Fact: Vibrato đến từ relaxation\n\n❌ Myth: Phải học vibrato ngay\n✅ Fact: Vibrato đến sau khi kỹ thuật tốt\n\nĐừng vội! Natural vibrato sẽ đến khi sẵn sàng! 🌟"
+      ]
+    }
+  ],
+  "voice_care": [
+    {
+      "keywords": ["chăm sóc", "bảo vệ", "giữ giọng", "voice care", "throat"],
+      "responses": [
+        "Chăm sóc giọng hát đúng cách! 🎤\n\n**Nên làm:**\n✅ Uống 2-3L nước/ngày\n✅ Nghỉ giọng khi ốm\n✅ Warm-up trước khi hát\n✅ Ngủ đủ 7-8 tiếng\n✅ Tránh hút thuốc\n✅ Ăn healthy, nhiều trái cây\n\n**Không nên:**\n❌ Hát quá sức\n❌ Uống cà phê/rượu trước hát\n❌ Ăn cay trước hát\n❌ La hét to\n❌ Nói nhiều khi giọng mỏi\n❌ Hát trong phòng lạnh/điều hòa\n\n**Dấu hiệu cần nghỉ ngơi:**\n⚠️ Giọng khàn\n⚠️ Đau cổ họng\n⚠️ Mất giọng\n⚠️ Mệt khi nói\n\nGiọng hát là tài sản, hãy bảo vệ nó! 💎",
+        "Top 10 tips giữ giọng khỏe! 💪\n\n1. **Hydration is key** 💧\nUống nước thường xuyên\n\n2. **Steam therapy** 🌡️\nHít hơi nước ấm\n\n3. **Avoid throat clearing** 🚫\nNuốt hoặc uống nước thay vì khạc\n\n4. **Healthy diet** 🥗\nNhiều rau xanh, trái cây\n\n5. **Quality sleep** 😴\nNghỉ ngơi đầy đủ\n\n6. **Humidifier** 💨\nGiữ ẩm phòng ngủ\n\n7. **Warm-up/cool-down** 🎵\nLuôn luôn!\n\n8. **Avoid whispering** 🤐\nGây căng thẳng hơn nói bình thường\n\n9. **Limit caffeine** ☕\nGây khô cổ họng\n\n10. **Regular breaks** ⏰\nNghỉ 10 phút sau 45 phút luyện"
+      ]
+    }
+  ],
+  "performance": [
+    {
+      "keywords": ["biểu diễn", "perform", "sân khấu", "stage", "nervous"],
+      "responses": [
+        "Tips biểu diễn tự tin! 🎤\n\n**Trước khi lên sân khấu:**\n\n1️⃣ **Chuẩn bị kỹ**\n• Thuộc lòng bài hát\n• Luyện tập nhiều lần\n• Biết điểm khó trong bài\n\n2️⃣ **Warm-up đầy đủ**\n• 20-30 phút trước show\n• Không luyện quá sức\n\n3️⃣ **Thư giãn**\n• Thở sâu 5-10 lần\n• Massage vai cổ\n• Tưởng tượng thành công\n\n**Trên sân khấu:**\n• Mỉm cười, eye contact\n• Đừng sợ sai, cứ tiếp tục\n• Enjoy the moment!\n\n**Sau biểu diễn:**\n• Cool down giọng\n• Uống nước\n• Rest vocal cords\n\nNervous là bình thường! Practice makes perfect! 🌟",
+        "Overcome stage fright! 💪\n\n**Why we get nervous:**\n• Fear of judgment\n• Perfectionism\n• Lack of experience\n• High expectations\n\n**Solutions:**\n\n✅ **Preparation**\nLuyện tập đến khi tự động\n\n✅ **Visualization**\nTưởng tượng perform thành công\n\n✅ **Breathing**\n4-7-8 technique: Hít 4, Giữ 7, Thở 8\n\n✅ **Positive self-talk**\n\"I'm prepared, I got this!\"\n\n✅ **Start small**\nHát trước gia đình → bạn bè → công chúng\n\n✅ **Focus on message**\nNghĩ về ý nghĩa bài hát, không phải bản thân\n\n**Remember:** Audience muốn bạn thành công! 🎵"
+      ]
+    }
+  ],
+  "pitch": [
+    {
+      "keywords": ["pitch", "cao độ", "chính xác", "accuracy", "flat", "sharp"],
+      "responses": [
+        "Cải thiện Pitch Accuracy! 🎯\n\n**Tại sao hát lệch nốt:**\n• Chưa train tai nghe\n• Breath support kém\n• Căng thẳng cổ họng\n• Không tập trung\n\n**Solutions:**\n\n1️⃣ **Train your ears**\n• Nghe nhạc có ý thức\n• Hát theo đàn/piano\n• Sử dụng app pitch detector\n\n2️⃣ **Slow practice**\n• Hát chậm, chú ý từng nốt\n• Dùng metronome\n\n3️⃣ **Record yourself**\n• Nghe lại và fix\n• So sánh với bản gốc\n\n4️⃣ **Interval training**\n• Học nhận biết khoảng cách nốt\n• Octave, fifth, third...\n\n**Practice tool:**\nSử dụng tính năng Practice trong app để cải thiện pitch! 🎵",
+        "Perfect pitch vs Relative pitch 🎼\n\n**Perfect Pitch** (Tuyệt đối)\n• Nhận biết nốt nhạc ngay lập tức\n• Rất hiếm, thường có từ nhỏ\n• Không cần thiết để hát hay!\n\n**Relative Pitch** (Tương đối)\n• Nghe và so sánh các nốt\n• Có thể học được!\n• Đủ cho 99% ca sĩ\n\n**Cách train relative pitch:**\n\n📚 **Day 1-30:** Intervals\nHọc nhận biết các khoảng cách\n\n📚 **Day 31-60:** Scales\nThực hành thang âm major/minor\n\n📚 **Day 61-90:** Chord progressions\nNghe và nhận biết hợp âm\n\n**Apps giúp bạn:**\n• Perfect Ear\n• EarMaster\n• Functional Ear Trainer\n\nConsistency is key! 15 phút/ngày thôi! 🌟"
+      ]
+    }
+  ],
+  "motivation": [
+    {
+      "keywords": ["cảm ơn", "thanks", "thank you", "tiến bộ", "progress"],
+      "responses": [
+        "Rất vui được giúp đỡ bạn! 🌟\n\nNếu có câu hỏi nào khác về ca hát, kỹ thuật thanh nhạc, hoặc cần lời khuyên, đừng ngần ngại hỏi tôi!\n\nChúc bạn luyện tập hiệu quả! 🎵😊",
+        "Không có gì! 💪\n\nHành trình ca hát là một marathon, không phải sprint. Mỗi ngày luyện tập đều là một bước tiến!\n\nKeep singing, keep improving! 🎤✨",
+        "You're welcome! 🎵\n\nNhớ rằng: Mọi ca sĩ nổi tiếng đều từng là người mới bắt đầu. Điều quan trọng là kiên trì và yêu thích âm nhạc!\n\nTôi luôn ở đây để giúp bạn! 😊🌟"
+      ]
+    }
+  ],
+  "general": [
+    {
+      "keywords": [],
+      "responses": [
+        "Cảm ơn bạn đã hỏi! 😊\n\nTôi là AI Vocal Coach và tôi có thể giúp bạn:\n\n🎵 **Kỹ thuật ca hát:**\n• Hát nốt cao\n• Kỹ thuật hơi thở\n• Vibrato\n• Pitch control\n\n💪 **Luyện tập:**\n• Warm-up routines\n• Bài tập hàng ngày\n• Chăm sóc giọng hát\n\n🎤 **Performance:**\n• Tips biểu diễn\n• Vượt qua sân khấu\n\nHãy hỏi tôi cụ thể hơn nhé! Ví dụ:\n• \"Làm thế nào để hát cao hơn?\"\n• \"Cách luyện thanh đúng cách?\"\n• \"Kỹ thuật thở cho ca hát?\"\n\nTôi ở đây để giúp bạn! 🌟",
+        "Tôi có thể giúp gì cho bạn về ca hát? 🎤\n\n**Các chủ đề tôi có thể tư vấn:**\n\n🎵 Kỹ thuật hát cao\n💨 Breathing techniques\n🎶 Vibrato training\n📊 Pitch accuracy\n💪 Vocal exercises\n🎭 Performance tips\n❤️ Voice care\n🎼 Music theory basics\n\nHãy cho tôi biết bạn quan tâm đến chủ đề nào, tôi sẽ giúp bạn chi tiết! 😊",
+        "Xin chào! Tôi là AI Vocal Coach! 👋\n\n**Tôi có thể giúp bạn:**\n\n✨ Học kỹ thuật mới\n✨ Giải quyết vấn đề với giọng hát\n✨ Lên kế hoạch luyện tập\n✨ Chuẩn bị cho buổi biểu diễn\n✨ Hiểu rõ hơn về âm nhạc\n\nBạn muốn bắt đầu với chủ đề nào? Cứ tự nhiên hỏi tôi bất cứ điều gì nhé! 🎵"
+      ]
+    }
+  ]
+}

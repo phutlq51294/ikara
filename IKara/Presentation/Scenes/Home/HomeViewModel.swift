@@ -18,6 +18,7 @@ class HomeViewModel: ObservableObject {
     @Published var shouldShowDialogVersion = false
     @Published var storeUrl : String?
     @Published var publishDate : String?
+    @Published var showNewFeatures: Bool = false
     
     deinit {
         cancellables.removeAll()
@@ -60,6 +61,8 @@ class HomeViewModel: ObservableObject {
                 
                 self.storeUrl = setting.version?.storeUrl ?? ""
                 
+                self.showNewFeatures = setting.status
+                print("🎯 showNewFeatures =", self.showNewFeatures)
             }
             .store(in: &cancellables)
     }
