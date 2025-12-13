@@ -104,10 +104,15 @@ struct NewLoginView: View {
 	@ObservedObject var viewModel: LoginViewModel
 	@Binding var showPrivacyPolicy: Bool
 	@Binding var showTermsOfUse: Bool
+	@State private var logoScale: CGFloat = 0.5
+	@State private var logoOpacity: Double = 0
+	@State private var buttonsOffset: CGFloat = 50
+	@State private var buttonsOpacity: Double = 0
 	
 	var body: some View {
 		ZStack(alignment: .topTrailing) {
-			ColorDefine.whiteF2F4FA.color
+			// Modern gradient background
+			AnimatedGradientBackground()
 				.edgesIgnoringSafeArea(.all)
 			
 			VStack {
@@ -118,7 +123,7 @@ struct NewLoginView: View {
 				Spacer().frame(height: 41.5.h)
 
                 VStack(spacing: 16.h) {
-                    ForEach(SignInButtonType.allCases, id: \.self) { type in
+                    ForEach(Array(SignInButtonType.allCases.enumerated()), id: \.element) { index, type in
                         SignInButton(
                             type: type,
                             action: {
@@ -126,6 +131,9 @@ struct NewLoginView: View {
                             },
                             isRecent: viewModel.isRecentLogin(for: type)
                         )
+                        .offset(y: buttonsOffset)
+                        .opacity(buttonsOpacity)
+                        .animation(.spring(response: 0.6, dampingFraction: 0.7).delay(Double(index) * 0.1), value: buttonsOffset)
                     }
                 }
 				Spacer().frame(height: 42.h)
@@ -133,11 +141,22 @@ struct NewLoginView: View {
 					showPrivacyPolicy: $showPrivacyPolicy,
 					showTermsOfUse: $showTermsOfUse
 				)
+				.opacity(buttonsOpacity)
 				Spacer()
 			}
 
 			CloseButton
 				.padding(.top, 8.w)
+		}
+		.onAppear {
+			withAnimation(.spring(response: 0.8, dampingFraction: 0.6)) {
+				logoScale = 1.0
+				logoOpacity = 1.0
+			}
+			withAnimation(.easeOut(duration: 0.6).delay(0.3)) {
+				buttonsOffset = 0
+				buttonsOpacity = 1.0
+			}
 		}
 	}
 
@@ -145,6 +164,13 @@ struct NewLoginView: View {
 		Img.icLogin.image
 			.resizable()
 			.frame(width: 174.35.w, height: 169.w)
+			.scaleEffect(logoScale)
+			.opacity(logoOpacity)
+			.shadow(
+				color: ModernColors.neonBlue.opacity(0.3),
+				radius: 20,
+				y: 10
+			)
 	}
 	
 	var SubTitle: some View {
@@ -152,9 +178,10 @@ struct NewLoginView: View {
 			.font(.roboto(size: 16.h))
 			.fontWeight(.regular)
 			.kerning(-0.24)
-			.foregroundColor(.black)
+			.foregroundColor(.white)
 			.multilineTextAlignment(.center)
 			.frame(width: 283.h)
+			.opacity(logoOpacity)
 	}
 	
 	var CloseButton: some View {

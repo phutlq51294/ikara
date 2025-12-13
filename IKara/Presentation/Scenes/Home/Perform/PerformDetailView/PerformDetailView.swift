@@ -12,14 +12,32 @@ struct PerformDetailView: View {
     @EnvironmentObject var homeViewModel: HomeViewModel
     @EnvironmentObject var parentViewModel: PerformViewModel
     @Binding var isPresent: Bool
+    @State private var headerAppeared = false
+    @State private var videoAppeared = false
+    @State private var titleAppeared = false
+    @State private var instructAppeared = false
+    @State private var buttonAppeared = false
     
     var body: some View {
         ZStack(alignment: .topLeading) {
-            backgroundView
+            Group {
+                if homeViewModel.useModernUI {
+                    ModernColors.bgGradient1()
+                } else {
+                    backgroundView
+                }
+            }
             lessonView
         }
         .onAppear {
             viewModel.onInitial()
+            withAnimation {
+                headerAppeared = true
+                videoAppeared = true
+                titleAppeared = true
+                instructAppeared = true
+                buttonAppeared = true
+            }
         }
         .navigationDestinationIfAvailable($viewModel.isPresentAudioView, destination: {
             destinationView
@@ -55,30 +73,48 @@ struct PerformDetailView: View {
     
     var headerView: some View {
         HStack {
-            Img.icBackWhite.image
-                .resizable()
-                .frame(width: 16.w, height: 16.w)
-                .overlay(
-                    Color
-                        .clear
-                        .frame(width: 40.w, height: 40.w)
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            viewModel.stopVideo()
-                            parentViewModel.detailViewModel = nil
-                            isPresent = false
-                            homeViewModel.hideTabbar = false
-                        }
-                )
+            ZStack {
+                if homeViewModel.useModernUI {
+                    Circle()
+                        .fill(ModernColors.darkPurple.opacity(0.6))
+                        .frame(width: 40, height: 40)
+                        .overlay(
+                            Circle()
+                                .stroke(ModernColors.electricCyan.opacity(0.3), lineWidth: 1)
+                        )
+                }
+                Img.icBackWhite.image
+                    .resizable()
+                    .frame(width: 16.w, height: 16.w)
+            }
+            .overlay(
+                Color
+                    .clear
+                    .frame(width: 40.w, height: 40.w)
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        viewModel.stopVideo()
+                        parentViewModel.detailViewModel = nil
+                        isPresent = false
+                        homeViewModel.hideTabbar = false
+                    }
+            )
             Spacer()
             Text(Lang.perform.localizedString)
                 .font(.roboto(.bold, size: 18))
                 .foregroundColor(Color.white)
+                .shadow(
+                    color: homeViewModel.useModernUI ? ModernColors.electricCyan.opacity(0.3) : .clear,
+                    radius: homeViewModel.useModernUI ? 8 : 0
+                )
             Spacer()
             Color.clear.frame(width: 1, height: 1)
         }
         .padding(.horizontal, 13.w)
         .padding(.top, 19.h)
+        .offset(y: headerAppeared ? 0 : -50)
+        .opacity(headerAppeared ? 1 : 0)
+        .animation(.spring(response: 0.6, dampingFraction: 0.7), value: headerAppeared)
     }
     
     var videoPlayerView: some View {
@@ -88,6 +124,9 @@ struct PerformDetailView: View {
         )
         .padding(.top, 38.h)
         .frame(width: 414.w, height: 227.w)
+        .opacity(videoAppeared ? 1 : 0)
+        .scaleEffect(videoAppeared ? 1 : 0.95)
+        .animation(.spring(response: 0.7, dampingFraction: 0.7).delay(0.2), value: videoAppeared)
     }
     
     var backgroundView: some View {
@@ -105,12 +144,19 @@ struct PerformDetailView: View {
                 
                 Text(viewModel.lesson.singerName)
                     .font(.roboto(.regular, size: 14))
-                    .foregroundColor(ColorDefine.gray8D8D8D.color)
+                    .foregroundColor(
+                        homeViewModel.useModernUI
+                        ? ModernColors.electricCyan.opacity(0.7)
+                        : ColorDefine.gray8D8D8D.color
+                    )
             }
             Spacer()
         }
         .padding(.horizontal, 16.w)
         .padding(.top, 35.h)
+        .opacity(titleAppeared ? 1 : 0)
+        .offset(x: titleAppeared ? 0 : -30)
+        .animation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.4), value: titleAppeared)
     }
     
     var instructView: some View {
@@ -119,18 +165,46 @@ struct PerformDetailView: View {
             .foregroundColor(Color.white)
             .padding(16.w)
             .background(
-                ColorDefine.purple281B69.color
-                    .cornerRadius(10)
-                    .shadow(color: Color.black.opacity(0.06), radius: 16, x: 0, y: 4)
+                RoundedRectangle(cornerRadius: homeViewModel.useModernUI ? 20 : 10)
+                    .fill(
+                        homeViewModel.useModernUI
+                        ? LinearGradient(
+                            colors: [ModernColors.deepPurple.opacity(0.8), ModernColors.darkPurple],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                        : LinearGradient(colors: [ColorDefine.purple281B69.color], startPoint: .top, endPoint: .bottom)
+                    )
+                    .overlay(
+                        homeViewModel.useModernUI ?
+                        RoundedRectangle(cornerRadius: 20)
+                            .stroke(
+                                LinearGradient(
+                                    colors: [ModernColors.electricPurple.opacity(0.5), ModernColors.neonBlue.opacity(0.3)],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 2
+                            )
+                        : nil
+                    )
+                    .shadow(
+                        color: homeViewModel.useModernUI ? ModernColors.electricPurple.opacity(0.3) : Color.black.opacity(0.06),
+                        radius: homeViewModel.useModernUI ? 15 : 16,
+                        x: 0,
+                        y: homeViewModel.useModernUI ? 8 : 4
+                    )
             )
-
             .padding(.top, 22.h)
             .frame(width: ScreenUtils.width - 29)
+            .opacity(instructAppeared ? 1 : 0)
+            .offset(y: instructAppeared ? 0 : 30)
+            .animation(.spring(response: 0.7, dampingFraction: 0.7).delay(0.5), value: instructAppeared)
     }
 
     var trySingingView: some View {
         ZStack(alignment: .leading) {
-            // Nút nền xám
+            // Nút nền
             Button(action: {
                 guard viewModel.progress >= 1.0 else { return }
                 viewModel.onTrySinging()
@@ -141,18 +215,30 @@ struct PerformDetailView: View {
                     .padding(.vertical, 14)
                     .frame(width: 342.w, height: 50)
                     .background(ColorDefine.gray9D9D9D.color)
-                    .cornerRadius(5)
+                    .cornerRadius(homeViewModel.useModernUI ? 25 : 5)
             }
             .disabled(viewModel.progress < 1.0)
             
-            // Progress bar
-            ColorDefine.blue19A4FA.color
-                .frame(
-                    width: 342.w * min(viewModel.progress, 1.0),
-                    height: 50
-                )
-                .cornerRadius(5)
-                .allowsHitTesting(false)
+            // Progress bar với gradient
+            (homeViewModel.useModernUI
+             ? LinearGradient(
+                colors: [ModernColors.electricCyan, ModernColors.neonBlue],
+                startPoint: .leading,
+                endPoint: .trailing
+             )
+             : LinearGradient(colors: [ColorDefine.blue19A4FA.color], startPoint: .leading, endPoint: .trailing)
+            )
+            .frame(
+                width: 342.w * min(viewModel.progress, 1.0),
+                height: 50
+            )
+            .cornerRadius(homeViewModel.useModernUI ? 25 : 5)
+            .shadow(
+                color: homeViewModel.useModernUI ? ModernColors.electricCyan.opacity(0.5) : .clear,
+                radius: homeViewModel.useModernUI ? 15 : 0,
+                y: homeViewModel.useModernUI ? 8 : 0
+            )
+            .allowsHitTesting(false)
             
             // Text overlay
             Text(Lang.trySinging.localizedString)
@@ -162,6 +248,9 @@ struct PerformDetailView: View {
                 .allowsHitTesting(false)
         }
         .padding(.bottom, 42.w)
+        .opacity(buttonAppeared ? 1 : 0)
+        .offset(y: buttonAppeared ? 0 : 30)
+        .animation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.7), value: buttonAppeared)
     }
 }
 

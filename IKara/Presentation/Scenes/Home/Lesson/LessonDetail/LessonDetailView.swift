@@ -8,13 +8,23 @@ struct LessonDetailView: View {
     @EnvironmentObject var homeViewModel: HomeViewModel
     @EnvironmentObject var viewModel: LessonDetailViewModel
     @EnvironmentObject var parentViewModel: LessonViewModel
+    @State private var headerAppeared = false
+    @State private var videoAppeared = false
+    @State private var descriptionAppeared = false
+    @State private var buttonAppeared = false
     
     var body: some View {
         ZStack {
-            backgroundGradient
+            Group {
+                if homeViewModel.useModernUI {
+                    ModernColors.bgGradient1()
+                } else {
+                    backgroundGradient
+                }
+            }
             
             VStack(spacing: 0) {
-                // Header
+                // Header với animation
                 ZStack(alignment: .topLeading) {
                     Text(viewModel.formattedTitle)
                         .font(.roboto(.bold, size: 18.h))
@@ -25,6 +35,10 @@ struct LessonDetailView: View {
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.top, 13.h)
                         .padding(.bottom, 21.h)
+                        .shadow(
+                            color: homeViewModel.useModernUI ? ModernColors.electricCyan.opacity(0.3) : .clear,
+                            radius: homeViewModel.useModernUI ? 8 : 0
+                        )
                     
                     if !viewModel.showReviewScreen {
                         Button(action: {
@@ -38,11 +52,22 @@ struct LessonDetailView: View {
                                 }
                             )
                         }) {
-                            Img.icBackWhite.image
-                                .resizable()
-                                .frame(width: 18.w, height: 18.w)
-                                .foregroundColor(.white)
-                                .padding()
+                            ZStack {
+                                if homeViewModel.useModernUI {
+                                    Circle()
+                                        .fill(ModernColors.darkPurple.opacity(0.6))
+                                        .frame(width: 40, height: 40)
+                                        .overlay(
+                                            Circle()
+                                                .stroke(ModernColors.electricCyan.opacity(0.3), lineWidth: 1)
+                                        )
+                                }
+                                Img.icBackWhite.image
+                                    .resizable()
+                                    .frame(width: 18.w, height: 18.w)
+                                    .foregroundColor(.white)
+                            }
+                            .padding()
                         }
                         .offset(x: (-5).w, y: -1.h)
                         .transition(.opacity)
@@ -51,6 +76,9 @@ struct LessonDetailView: View {
                 .frame(maxWidth: .infinity, alignment: .topLeading)
                 .padding(.top, 1.h)
                 .animation(.easeInOut, value: viewModel.showReviewScreen)
+                .offset(y: headerAppeared ? 0 : -50)
+                .opacity(headerAppeared ? 1 : 0)
+                .animation(.spring(response: 0.6, dampingFraction: 0.7), value: headerAppeared)
                 
                 if viewModel.showQuestions {
                     LessonQuestionsView(
@@ -82,15 +110,18 @@ struct LessonDetailView: View {
                     .padding(.top, 6.5.h)
                     .transition(.move(edge: .bottom))
                 } else {
-                    // Video Player
+                    // Video Player với animation
                     LessonVideoPlayerView(
                         videoURL: viewModel.videoURL,
                         videoPlayerManager: viewModel.videoPlayerManager
                     )
                     .padding(.top, 6.5.h)
                     .frame(maxWidth: .infinity, maxHeight: 227.w, alignment: .topLeading)
+                    .opacity(videoAppeared ? 1 : 0)
+                    .scaleEffect(videoAppeared ? 1 : 0.95)
+                    .animation(.spring(response: 0.7, dampingFraction: 0.7).delay(0.2), value: videoAppeared)
                     
-                    // Description Card
+                    // Description Card với animation
                     VStack(alignment: .leading, spacing: 10.h) {
                         Text(viewModel.description)
                             .font(.roboto(.bold, size: 18.h))
@@ -118,31 +149,58 @@ struct LessonDetailView: View {
                     .padding(.horizontal, 18.w)
                     .frame(maxWidth: .infinity, alignment: .topLeading)
                     .background(
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(ColorDefine.purple2F1E73.color)
+                        RoundedRectangle(cornerRadius: homeViewModel.useModernUI ? 20 : 10)
+                            .fill(
+                                homeViewModel.useModernUI
+                                ? LinearGradient(
+                                    colors: [ModernColors.deepPurple.opacity(0.8), ModernColors.darkPurple],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                                : LinearGradient(colors: [ColorDefine.purple2F1E73.color], startPoint: .top, endPoint: .bottom)
+                            )
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 10)
-                            .stroke(Color.white.opacity(0.85), lineWidth: 1)
+                        RoundedRectangle(cornerRadius: homeViewModel.useModernUI ? 20 : 10)
+                            .stroke(
+                                homeViewModel.useModernUI
+                                ? LinearGradient(
+                                    colors: [ModernColors.electricPurple.opacity(0.5), ModernColors.neonBlue.opacity(0.3)],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                                : LinearGradient(colors: [Color.white.opacity(0.85)], startPoint: .top, endPoint: .bottom),
+                                lineWidth: homeViewModel.useModernUI ? 2 : 1
+                            )
+                    )
+                    .shadow(
+                        color: homeViewModel.useModernUI ? ModernColors.electricPurple.opacity(0.3) : .clear,
+                        radius: homeViewModel.useModernUI ? 15 : 0,
+                        y: homeViewModel.useModernUI ? 8 : 0
                     )
                     .padding(.horizontal, 16.w)
                     .padding(.top, 33.h)
+                    .opacity(descriptionAppeared ? 1 : 0)
+                    .offset(y: descriptionAppeared ? 0 : 30)
+                    .animation(.spring(response: 0.7, dampingFraction: 0.7).delay(0.4), value: descriptionAppeared)
                     
                     Spacer()
-                    // Answer Questions Button
-                    Button(action: {
-                        withAnimation(.easeInOut) {
-                            viewModel.onAnswerQuestions()
+                    // Answer Questions Button với animation
+                    ModernActionButton(
+                        title: Localization.answerQuestions.localizedString,
+                        useModernUI: homeViewModel.useModernUI,
+                        isPrimary: true,
+                        action: {
+                            withAnimation(.easeInOut) {
+                                viewModel.onAnswerQuestions()
+                            }
                         }
-                    }) {
-                        Text(Localization.answerQuestions.localizedString)
-                            .font(.roboto(.bold, size: 18.h))
-                            .foregroundColor(.white)
-                            .frame(width: 382.w, height: 50.h)
-                            .background(ColorDefine.blue19A4FA.color)
-                            .cornerRadius(5)
-                    }
+                    )
+                    .frame(width: 382.w, height: 50.h)
                     .padding(.bottom, 22.h)
+                    .opacity(buttonAppeared ? 1 : 0)
+                    .offset(y: buttonAppeared ? 0 : 30)
+                    .animation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.6), value: buttonAppeared)
                 }
             }
     
@@ -200,6 +258,14 @@ struct LessonDetailView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onAppear {
+            withAnimation {
+                headerAppeared = true
+                videoAppeared = true
+                descriptionAppeared = true
+                buttonAppeared = true
+            }
+        }
     }
     
     private var backgroundGradient: some View {

@@ -8,14 +8,14 @@ struct PracticeView: View {
 
 	var body: some View {
 		ZStack {
-			LinearGradient(
+			(homeViewModel.useModernUI ? ModernColors.bgGradient1() : LinearGradient(
 				gradient: Gradient(colors: [
 					ColorDefine.blue201355.color,
 					ColorDefine.blue100932.color
 				]),
 				startPoint: .top,
 				endPoint: .bottom
-			)
+			))
             VStack {
                 ZStack(alignment: .top) {
                     TabHeader(
@@ -38,6 +38,7 @@ struct PracticeView: View {
                 } else {
                     PracticeTabView(
                         viewModel: viewModel,
+                        homeViewModel: homeViewModel,
                         onTapPractice: { practice in
                             homeViewModel.hideTabbar = true
                             viewModel.onTapPractice(practice: practice)
@@ -99,7 +100,16 @@ struct PracticeView: View {
 			.padding(.horizontal, 10)
 			.padding(.vertical, 6)
 			.background(
-				LinearGradient(
+				homeViewModel.useModernUI
+				? LinearGradient(
+					gradient: Gradient(colors: [
+						ModernColors.electricPurple,
+						ModernColors.neonBlue
+					]),
+					startPoint: .topLeading,
+					endPoint: .bottomTrailing
+				)
+				: LinearGradient(
 					gradient: Gradient(colors: [
 						Color.purple.opacity(0.9),
 						Color.blue.opacity(0.9)
@@ -109,7 +119,12 @@ struct PracticeView: View {
 				)
 			)
 			.cornerRadius(18)
-			.shadow(color: Color.purple.opacity(0.5), radius: 6, x: 0, y: 3)
+			.shadow(
+				color: homeViewModel.useModernUI ? ModernColors.electricPurple.opacity(0.5) : Color.purple.opacity(0.5),
+				radius: 6,
+				x: 0,
+				y: 3
+			)
 		}
 	}
 }
@@ -233,15 +248,8 @@ struct LeaderboardView: View {
 	}
 	
 	private var backgroundGradient: some View {
-		LinearGradient(
-			gradient: Gradient(colors: [
-				ColorDefine.blue201355.color,
-				ColorDefine.blue100932.color
-			]),
-			startPoint: .topLeading,
-			endPoint: .bottomTrailing
-		)
-		.edgesIgnoringSafeArea(.all)
+		ModernColors.bgGradient1()
+			.edgesIgnoringSafeArea(.all)
 	}
 	
 	private func loadLeaderboard() {

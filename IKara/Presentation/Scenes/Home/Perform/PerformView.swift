@@ -54,9 +54,9 @@ struct PerformView: View {
                         .transition(.opacity)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                 } else {
-                    // Nội dung cuộn
                     PerformListView(
                         items: viewModel.performanceLessons,
+                        useModernUI: homeViewModel.useModernUI,
                         onTapItem: { item in
                             homeViewModel.hideTabbar = true
                             viewModel.onTapItem(lesson: item)
@@ -113,28 +113,41 @@ struct PerformView: View {
     }
     
     var backgroundView: some View {
-        LinearGradient.defaultBackground
+        homeViewModel.useModernUI ? ModernColors.bgGradient1() : LinearGradient.defaultBackground
     }
 }
 
 struct PerformListView: View {
     let items: [Performance]
+    let useModernUI: Bool
     let columns = 2
     let onTapItem: ValueCallback<Performance>
+    @State private var itemsAppeared: Set<String> = []
     
     var body: some View {
         ScrollView(showsIndicators: false) {
             CompatibleLazyVStack(spacing: 16) {
-                ForEach(items.chunked(into: 2), id: \.self) { rowItems in
+                ForEach(Array(items.chunked(into: 2).enumerated()), id: \.offset) { rowIndex, rowItems in
                     HStack(spacing: 16) {
-                        ForEach(rowItems) { item in
+                        ForEach(Array(rowItems.enumerated()), id: \.element.id) { colIndex, item in
                             PerformItemView(
                                 imageURL: item.thumbnailLink,
                                 title: item.songTitle,
-                                subtitle: item.singerName
+                                subtitle: item.singerName,
+                                useModernUI: useModernUI
                             )
                             .onTapGesture {
                                 onTapItem(item)
+                            }
+                            .opacity(itemsAppeared.contains(item.id) ? 1 : 0)
+                            .offset(y: itemsAppeared.contains(item.id) ? 0 : 30)
+                            .animation(
+                                .spring(response: 0.6, dampingFraction: 0.7)
+                                    .delay(Double(rowIndex * 2 + colIndex) * 0.1),
+                                value: itemsAppeared
+                            )
+                            .onAppear {
+                                itemsAppeared.insert(item.id)
                             }
                         }
                         // Nếu chỉ có 1 item trong hàng, thêm khoảng trắng để căn đều

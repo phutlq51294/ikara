@@ -10,6 +10,8 @@ struct PracticeDetailView: View {
 
 	@State private var showDialog = false
 	@State private var showDialogPause = false
+	@State private var midiAppeared = false
+	@State private var buttonAppeared = false
 
 	var body: some View {
 		ZStack {
@@ -25,11 +27,17 @@ struct PracticeDetailView: View {
 					.onTapGesture {
 						handlePlayPause()
 					}
+					.opacity(midiAppeared ? 1 : 0)
+					.scaleEffect(midiAppeared ? 1 : 0.9)
+					.animation(.spring(response: 0.7, dampingFraction: 0.7).delay(0.2), value: midiAppeared)
 				}
 
 				Spacer()
 
 				playPauseButton
+					.opacity(buttonAppeared ? 1 : 0)
+					.scaleEffect(buttonAppeared ? 1 : 0.8)
+					.animation(.spring(response: 0.6, dampingFraction: 0.6).delay(0.4), value: buttonAppeared)
 			}
 
 			// =======================
@@ -93,17 +101,21 @@ struct PracticeDetailView: View {
 			}
 		}
 		.background(
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    ColorDefine.blue201355.color,
-                    ColorDefine.blue100932.color
-                ]),
-                startPoint: .top,
-                endPoint: .bottom
-            ).edgesIgnoringSafeArea(.all)
+			(homeViewModel.useModernUI ? ModernColors.bgGradient1() : LinearGradient(
+		              gradient: Gradient(colors: [
+		                  ColorDefine.blue201355.color,
+		                  ColorDefine.blue100932.color
+		              ]),
+		              startPoint: .top,
+		              endPoint: .bottom
+		          )).edgesIgnoringSafeArea(.all)
 		)
 		.onAppear {
-            showTutorialIfNeeded()
+		          showTutorialIfNeeded()
+			withAnimation {
+				midiAppeared = true
+				buttonAppeared = true
+			}
 		}
 		.onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { notification in
 			guard let userInfo = notification.userInfo,
@@ -131,19 +143,79 @@ struct PracticeDetailView: View {
 	// MARK: - PLAY / PAUSE BUTTON
 	private var playPauseButton: some View {
 		ZStack {
-            if viewModel.isPracticePlaying {
+			// Glow effect for modern UI
+			if homeViewModel.useModernUI {
+				Circle()
+					.fill(
+						RadialGradient(
+							colors: [
+								viewModel.isPracticePlaying
+								? ModernColors.sunsetOrange.opacity(0.4)
+								: ModernColors.electricCyan.opacity(0.4),
+								.clear
+							],
+							center: .center,
+							startRadius: 0,
+							endRadius: 60
+						)
+					)
+					.frame(width: 120, height: 120)
+					.blur(radius: 20)
+			}
+			
+			// Button background
+			Circle()
+				.fill(
+					homeViewModel.useModernUI
+					? LinearGradient(
+						colors: viewModel.isPracticePlaying
+						? [ModernColors.sunsetOrange, ModernColors.hotPink]
+						: [ModernColors.electricCyan, ModernColors.neonBlue],
+						startPoint: .topLeading,
+						endPoint: .bottomTrailing
+					)
+					: LinearGradient(colors: [Color.white.opacity(0.2)], startPoint: .top, endPoint: .bottom)
+				)
+				.frame(width: 70.w, height: 70.w)
+				.overlay(
+					homeViewModel.useModernUI ?
+					Circle()
+						.stroke(
+							LinearGradient(
+								colors: viewModel.isPracticePlaying
+								? [ModernColors.sunsetOrange.opacity(0.6), ModernColors.hotPink.opacity(0.4)]
+								: [ModernColors.electricCyan.opacity(0.6), ModernColors.neonBlue.opacity(0.4)],
+								startPoint: .topLeading,
+								endPoint: .bottomTrailing
+							),
+							lineWidth: 2
+						)
+					: nil
+				)
+				.shadow(
+					color: homeViewModel.useModernUI
+					? (viewModel.isPracticePlaying ? ModernColors.sunsetOrange.opacity(0.6) : ModernColors.electricCyan.opacity(0.6))
+					: .clear,
+					radius: homeViewModel.useModernUI ? 20 : 0,
+					y: homeViewModel.useModernUI ? 8 : 0
+				)
+			
+			// Icon
+	           if viewModel.isPracticePlaying {
 				Img.icPausePractice.image
 					.resizable()
-                    .frame(width: 50.w, height: 50.w)
+	                   .frame(width: 30.w, height: 30.w)
+					.foregroundColor(.white)
 			} else {
 				Img.icPlayPractice.image
 					.resizable()
-                    .frame(width: 50.w, height: 50.w)
+	                   .frame(width: 30.w, height: 30.w)
+					.foregroundColor(.white)
 			}
 		}
-        .onTapGesture { handlePlayPause() }
-        .frame(width: 50.w, height: 50.w)
-        .padding(.bottom, 78.w)
+	       .onTapGesture { handlePlayPause() }
+	       .frame(width: 70.w, height: 70.w)
+	       .padding(.bottom, 78.w)
 	}
 
 	// MARK: - HANDLE PLAY / PAUSE

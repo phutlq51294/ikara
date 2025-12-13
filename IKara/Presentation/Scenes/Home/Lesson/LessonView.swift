@@ -6,10 +6,12 @@ struct LessonsView: View {
     @EnvironmentObject var homeViewModel: HomeViewModel
     var lessonDetailViewModel: LessonViewModel?
     @State private var showStreakView = false
+    @State private var showAIChat = false
     
     var body: some View {
         ZStack {
-            backgroundView.edgesIgnoringSafeArea(.all)
+            (homeViewModel.useModernUI ? ModernColors.bgGradient1() : LinearGradient.defaultBackground)
+                .edgesIgnoringSafeArea(.all)
             VStack(spacing: 0) {
                 ZStack(alignment: .top) {
                     TabHeader(title: Localization.lesson.localizedString)
@@ -37,6 +39,41 @@ struct LessonsView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            
+            if homeViewModel.showNewFeatures {
+                FloatingAIButton(showAIChat: $showAIChat)
+                    .environmentObject(homeViewModel)
+                    .zIndex(999)
+            }
+        }
+        .sheet(isPresented: $showAIChat) {
+            NavigationView {
+                AiChatView()
+                    .environmentObject(homeViewModel)
+                    .navigationBarTitleDisplayMode(.inline)
+                    .navigationBarItems(
+                        leading: Text(Localization.aiChatTitle.localizedString)
+                            .font(.roboto(.bold, size: 18.h))
+                            .foregroundColor(.white),
+                        trailing: Button(action: {
+                            showAIChat = false
+                        }) {
+                            Image(systemName: "xmark.circle.fill")
+                                .font(.system(size: 24.w))
+                                .foregroundColor(
+                                    homeViewModel.useModernUI
+                                    ? ModernColors.electricCyan.opacity(0.7)
+                                    : .gray
+                                )
+                        }
+                    )
+                    .background(
+                        NavigationConfigurator { nav in
+                            nav.navigationBar.barTintColor = UIColor.black
+                            nav.navigationBar.isTranslucent = false
+                        }
+                    )
+            }
         }
         .navigationDestinationIfAvailable($viewModel.isPresentedDetail, destination: {
             ZStack {
@@ -87,7 +124,16 @@ struct LessonsView: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
             .background(
-                LinearGradient(
+                homeViewModel.useModernUI
+                ? LinearGradient(
+                    gradient: Gradient(colors: [
+                        ModernColors.sunsetOrange,
+                        ModernColors.hotPink
+                    ]),
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                : LinearGradient(
                     gradient: Gradient(colors: [
                         Color.orange.opacity(0.9),
                         Color.red.opacity(0.9)
@@ -97,7 +143,12 @@ struct LessonsView: View {
                 )
             )
             .cornerRadius(22)
-            .shadow(color: Color.orange.opacity(0.5), radius: 6, x: 0, y: 3)
+            .shadow(
+                color: homeViewModel.useModernUI ? ModernColors.sunsetOrange.opacity(0.5) : Color.orange.opacity(0.5),
+                radius: 6,
+                x: 0,
+                y: 3
+            )
         }
     }
     
@@ -105,15 +156,12 @@ struct LessonsView: View {
         TabHeaderDefaults.contentTopPadding
     }
     
-    var backgroundView: some View {
-        LinearGradient.defaultBackground
-            .edgesIgnoringSafeArea(.all)
-    }
 }
 
 private struct LessonsContentView: View {
     @ObservedObject var viewModel: LessonViewModel
     @ObservedObject var homeViewModel: HomeViewModel
+    @State private var sectionsAppeared: Set<Int> = []
     
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -123,6 +171,12 @@ private struct LessonsContentView: View {
                 } else {
                     ForEach(1...viewModel.lessonParts.count, id: \.self) { partNumber in
                         partSection(for: partNumber)
+                            .opacity(sectionsAppeared.contains(partNumber) ? 1 : 0)
+                            .offset(y: sectionsAppeared.contains(partNumber) ? 0 : 30)
+                            .animation(.spring(response: 0.6, dampingFraction: 0.7).delay(Double(partNumber - 1) * 0.15), value: sectionsAppeared)
+                            .onAppear {
+                                sectionsAppeared.insert(partNumber)
+                            }
                     }
                 }
             }
@@ -150,19 +204,65 @@ private struct LessonsContentView: View {
     }
     
     private func sectionHeader(for partNumber: Int) -> some View {
-        Text(getHeaderTitleForPart(partNumber))
-            .font(.roboto(.bold, size: 24.h))
-            .foregroundColor(.white)
-            .multilineTextAlignment(.center)
-            .lineLimit(2)
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(width: 270.w, alignment: .center)
-            .padding(.vertical, 16.h)
-            .frame(width: 342.w)
-            .background(
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(ColorDefine.purple672FE4.color)
-            )
+        ZStack {
+            // Glow effect background
+            if homeViewModel.useModernUI {
+                RoundedRectangle(cornerRadius: 20)
+                    .fill(
+                        RadialGradient(
+                            colors: [ModernColors.electricPurple.opacity(0.4), .clear],
+                            center: .center,
+                            startRadius: 0,
+                            endRadius: 150
+                        )
+                    )
+                    .blur(radius: 20)
+            }
+            
+            Text(getHeaderTitleForPart(partNumber))
+                .font(.roboto(.bold, size: 24.h))
+                .foregroundColor(.white)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(width: 270.w, alignment: .center)
+                .padding(.vertical, 16.h)
+                .frame(width: 342.w)
+                .background(
+                    RoundedRectangle(cornerRadius: homeViewModel.useModernUI ? 20 : 10)
+                        .fill(
+                            homeViewModel.useModernUI
+                            ? LinearGradient(
+                                colors: [ModernColors.electricPurple, ModernColors.neonBlue.opacity(0.8)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                            : LinearGradient(
+                                colors: [ColorDefine.purple672FE4.color, ColorDefine.purple672FE4.color],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .overlay(
+                            homeViewModel.useModernUI ?
+                            RoundedRectangle(cornerRadius: 20)
+                                .stroke(
+                                    LinearGradient(
+                                        colors: [ModernColors.neonBlue.opacity(0.6), ModernColors.electricPurple.opacity(0.4)],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    ),
+                                    lineWidth: 2
+                                )
+                            : nil
+                        )
+                )
+                .shadow(
+                    color: homeViewModel.useModernUI ? ModernColors.electricPurple.opacity(0.5) : .clear,
+                    radius: homeViewModel.useModernUI ? 20 : 0,
+                    y: homeViewModel.useModernUI ? 10 : 0
+                )
+        }
     }
     
     private func lessonButton(for lessonIndex: Int) -> some View {
@@ -177,19 +277,22 @@ private struct LessonsContentView: View {
                 LessonItemViewLocked(
                     image: getLessonImage(for: lessonIndex),
                     title: getLessonTitle(for: lessonIndex),
-                    progress: viewModel.progressValue(for: lessonIndex)
+                    progress: viewModel.progressValue(for: lessonIndex),
+                    useModernUI: homeViewModel.useModernUI
                 )
             } else if viewModel.isLessonInProgress(lessonIndex) {
                 LessonItemViewInActive(
                     image: getLessonImage(for: lessonIndex),
                     title: getLessonTitle(for: lessonIndex),
-                    progress: viewModel.progressValue(for: lessonIndex)
+                    progress: viewModel.progressValue(for: lessonIndex),
+                    useModernUI: homeViewModel.useModernUI
                 )
             } else {
                 LessonItemView(
                     image: getLessonImage(for: lessonIndex),
                     title: getLessonTitle(for: lessonIndex),
-                    progress: viewModel.progressValue(for: lessonIndex)
+                    progress: viewModel.progressValue(for: lessonIndex),
+                    useModernUI: homeViewModel.useModernUI
                 )
             }
         }

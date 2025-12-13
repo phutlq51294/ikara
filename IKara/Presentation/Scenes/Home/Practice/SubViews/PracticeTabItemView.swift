@@ -12,15 +12,50 @@ struct PracticeTabItemView: View {
     let backgroundImage: Image
     let score: Int
     let isLocked: Bool
+    let useModernUI: Bool
     let onStartButtonTapped: () -> Void
 
     var body: some View {
         ZStack(alignment: .top) {
+            // Glow background effect
+            if useModernUI && !isLocked {
+                RoundedRectangle(cornerRadius: 24)
+                    .fill(
+                        LinearGradient(
+                            colors: [ModernColors.electricPurple.opacity(0.4), ModernColors.neonBlue.opacity(0.3)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(maxWidth: .infinity)
+                    .blur(radius: 25)
+            }
+            
             backgroundImage
                 .resizable()
                 .scaledToFill()
-				.frame(maxWidth: .infinity, alignment: .leading)
-                .cornerRadius(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .cornerRadius(useModernUI ? 24 : 16)
+                .overlay(
+                    useModernUI ?
+                    RoundedRectangle(cornerRadius: 24)
+                        .stroke(
+                            LinearGradient(
+                                colors: isLocked ?
+                                    [Color.gray.opacity(0.3), Color.gray.opacity(0.2)] :
+                                    [ModernColors.cosmicPurple.opacity(0.6), ModernColors.neonBlue.opacity(0.4)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ),
+                            lineWidth: 2
+                        )
+                    : nil
+                )
+                .shadow(
+                    color: useModernUI && !isLocked ? ModernColors.electricPurple.opacity(0.4) : .clear,
+                    radius: useModernUI ? 20 : 0,
+                    y: useModernUI ? 10 : 0
+                )
 
             PracticeStartButton(
                 title: Localization.start.localizedString,

@@ -12,27 +12,34 @@ struct BreathDetailView: View {
     @EnvironmentObject var homeViewModel: HomeViewModel
     @EnvironmentObject var breathViewModel: BreathViewModel
     @Binding var isPresent: Bool
+    @State private var headerAppeared = false
+    @State private var contentAppeared = false
+    @State private var buttonsAppeared = false
     
     var body: some View {
         ZStack {
-            // Nền xanh đậm full màn
-            LinearGradient(
+            // Nền gradient hiện đại
+            (homeViewModel.useModernUI ? ModernColors.bgGradient1() : LinearGradient(
                 gradient: Gradient(colors: [
                     ColorDefine.purple201355.color,
                     ColorDefine.purple100932.color
                 ]),
                 startPoint: .top,
                 endPoint: .bottom
-            )
+            ))
             
             VStack {
-                // HEADER – luôn nằm trên cùng
+                // HEADER – với animation slide từ trên xuống
                 ZStack(alignment: .leading) {
                     Text("\(Localization.practiceBreathWith.localizedString) \"\(viewModel.breath.type)\"")
                         .font(.roboto(.bold, size: 18.h))
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.leading, 8.h)
+                        .shadow(
+                            color: homeViewModel.useModernUI ? ModernColors.electricCyan.opacity(0.3) : .clear,
+                            radius: homeViewModel.useModernUI ? 8 : 0
+                        )
                     
                     Button(action: {
                         if viewModel.phase != .ready &&
@@ -43,16 +50,30 @@ struct BreathDetailView: View {
                             onBack()
                         }
                     }) {
-                        Img.icBackWhite.image
-                            .foregroundColor(.white)
-                            .padding()
+                        ZStack {
+                            if homeViewModel.useModernUI {
+                                Circle()
+                                    .fill(ModernColors.darkPurple.opacity(0.6))
+                                    .frame(width: 40, height: 40)
+                                    .overlay(
+                                        Circle()
+                                            .stroke(ModernColors.electricCyan.opacity(0.3), lineWidth: 1)
+                                    )
+                            }
+                            Img.icBackWhite.image
+                                .foregroundColor(.white)
+                        }
+                        .padding()
                     }
                     .offset(x: (-1).h)
                 }
                 .padding(.top, 49.h)
                 .padding(.horizontal, 16.h)
+                .offset(y: headerAppeared ? 0 : -50)
+                .opacity(headerAppeared ? 1 : 0)
+                .animation(.spring(response: 0.6, dampingFraction: 0.7), value: headerAppeared)
                 
-                // NỘI DUNG – canh giữa trong phần còn lại
+                // NỘI DUNG – với fade in animation
                 VStack {
                     if (!viewModel.isOnboardingMode()) {
                         Group {
@@ -63,44 +84,41 @@ struct BreathDetailView: View {
                             }
                         }
                         .padding(.top, 88.h)
+                        .opacity(contentAppeared ? 1 : 0)
+                        .scaleEffect(contentAppeared ? 1 : 0.9)
+                        .animation(.spring(response: 0.7, dampingFraction: 0.7).delay(0.2), value: contentAppeared)
                     }
                     Spacer()
                     if viewModel.getTotalStart() >= 2 {
-                        Button(action: {
-                            onBack()
-                        }) {
-                            Text(
-                                Localization.nextLession.localizedString
-                            )
-                            .foregroundColor(.white)
-                            .font(.roboto(.bold, size: 18))
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 50.w)
-                            .background(ColorDefine.blue19A4FA.color)
-                            .cornerRadius(5.w)
-                        }
+                        ModernActionButton(
+                            title: Localization.nextLession.localizedString,
+                            useModernUI: homeViewModel.useModernUI,
+                            isPrimary: true,
+                            action: { onBack() }
+                        )
                         .padding(.horizontal, 12.w)
                         .padding(.bottom, 20.h)
+                        .offset(y: buttonsAppeared ? 0 : 30)
+                        .opacity(buttonsAppeared ? 1 : 0)
+                        .animation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.3), value: buttonsAppeared)
                     }
                     if viewModel.phase == .ready || viewModel.phase == .retry {
-                        Button(action: {
-                            viewModel.phase = .ready
-                            viewModel.startBreath()
-                        }) {
-                            Text(
-                                viewModel.phase == .ready
+                        ModernActionButton(
+                            title: viewModel.phase == .ready
                                 ? Localization.start.localizedString
-                                : Localization.tryAgain.localizedString
-                            )
-                            .foregroundColor(.white)
-                            .font(.roboto(.bold, size: 18))
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 50.w)
-                            .background(viewModel.getTotalStart() >= 2 ? ColorDefine.A4A4A4.color.opacity(0.4) : ColorDefine.blue19A4FA.color)
-                            .cornerRadius(5.w)
-                        }
+                                : Localization.tryAgain.localizedString,
+                            useModernUI: homeViewModel.useModernUI,
+                            isPrimary: viewModel.getTotalStart() < 2,
+                            action: {
+                                viewModel.phase = .ready
+                                viewModel.startBreath()
+                            }
+                        )
                         .padding(.horizontal, 12.h)
                         .padding(.bottom, 70.h)
+                        .offset(y: buttonsAppeared ? 0 : 30)
+                        .opacity(buttonsAppeared ? 1 : 0)
+                        .animation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.4), value: buttonsAppeared)
                     }
                 }
                 .frame(maxWidth: .infinity,
@@ -136,6 +154,13 @@ struct BreathDetailView: View {
         }
         .hiddenNavigationBar()
         .edgesIgnoringSafeArea(.all)
+        .onAppear {
+            withAnimation {
+                headerAppeared = true
+                contentAppeared = true
+                buttonsAppeared = true
+            }
+        }
     }
     
     

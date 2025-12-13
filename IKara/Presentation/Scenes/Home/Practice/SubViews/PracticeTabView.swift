@@ -8,6 +8,7 @@ import SwiftUI
 
 struct PracticeTabView: View {
 	@ObservedObject var viewModel: PracticeViewModel
+	@ObservedObject var homeViewModel: HomeViewModel
 	let onTapPractice: (Practice) -> Void
 
 	var body: some View {
@@ -19,10 +20,11 @@ struct PracticeTabView: View {
 						backgroundImage: getBackgroundImage(for: item.image),
 						score: item.score,
 						isLocked: item.status == StatusLesson.locked.rawValue,
+						useModernUI: homeViewModel.useModernUI,
 						onStartButtonTapped: {
-                            if item.status == StatusLesson.ready.rawValue {
-                                onTapPractice(item)
-                            }
+					                       if item.status == StatusLesson.ready.rawValue {
+					                           onTapPractice(item)
+					                       }
 						}
 					)
                 }

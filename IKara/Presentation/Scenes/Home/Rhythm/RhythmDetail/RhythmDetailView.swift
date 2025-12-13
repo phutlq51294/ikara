@@ -13,19 +13,22 @@ struct RhythmDetailView: View {
     @EnvironmentObject var homeViewModel: HomeViewModel
     @EnvironmentObject var rhythmViewModel: RhythmViewModel
     @Binding var isPresent: Bool
+    @State private var headerAppeared = false
+    @State private var contentAppeared = false
+    @State private var buttonAppeared = false
     
     var body: some View {
         ZStack {
             ZStack {
-                // Nền xanh đậm
-                LinearGradient(
+                // Nền gradient hiện đại
+                (homeViewModel.useModernUI ? ModernColors.bgGradient1() : LinearGradient(
                     gradient: Gradient(colors: [
                         ColorDefine.purple201355.color,
                         ColorDefine.purple100932.color
                     ]),
                     startPoint: .top,
                     endPoint: .bottom
-                )
+                ))
                 .edgesIgnoringSafeArea(.all)
                 
                 if viewModel.phase == .completed || viewModel.phase == .retry {
@@ -57,25 +60,43 @@ struct RhythmDetailView: View {
                 }
                 
                 VStack(spacing: 0) {
-                    // Header với back button và title
+                    // Header với back button và title - với animation
                     ZStack(alignment: .leading) {
                         Text(Localization.rhythmBasicTitle.localizedString)
                             .font(.roboto(.bold, size: 18))
                             .foregroundColor(.white)
                             .frame(maxWidth: .infinity, alignment: .center)
                             .padding(.leading, 8.w)
+                            .shadow(
+                                color: homeViewModel.useModernUI ? ModernColors.electricCyan.opacity(0.3) : .clear,
+                                radius: homeViewModel.useModernUI ? 8 : 0
+                            )
                         
                         Button(action: {
                             onBack()
                         }) {
-                            Img.icBackWhite.image
-                                .foregroundColor(.white)
-                                .padding()
+                            ZStack {
+                                if homeViewModel.useModernUI {
+                                    Circle()
+                                        .fill(ModernColors.darkPurple.opacity(0.6))
+                                        .frame(width: 40, height: 40)
+                                        .overlay(
+                                            Circle()
+                                                .stroke(ModernColors.electricCyan.opacity(0.3), lineWidth: 1)
+                                        )
+                                }
+                                Img.icBackWhite.image
+                                    .foregroundColor(.white)
+                            }
+                            .padding()
                         }
                         .offset(x: (-1).w)
                     }
                     .padding(.top, 49.w)
                     .padding(.horizontal, 16.w)
+                    .offset(y: headerAppeared ? 0 : -50)
+                    .opacity(headerAppeared ? 1 : 0)
+                    .animation(.spring(response: 0.6, dampingFraction: 0.7), value: headerAppeared)
                     
                     if viewModel.phase == .completed || viewModel.phase == .retry {
                         let feedbackText: String = {
@@ -104,6 +125,9 @@ struct RhythmDetailView: View {
                             .padding(.top, 110.w)
                             .padding(.horizontal, 35.w)
                             .multilineTextAlignment(.center)
+                            .opacity(contentAppeared ? 1 : 0)
+                            .scaleEffect(contentAppeared ? 1 : 0.9)
+                            .animation(.spring(response: 0.7, dampingFraction: 0.7).delay(0.2), value: contentAppeared)
                     }
                     
                     Spacer()
@@ -166,36 +190,67 @@ struct RhythmDetailView: View {
                                 }
                             }()
                             
-                            Text(titleButton)
-                                .font(.roboto(.bold, size: 18))
-                                .foregroundColor(.white)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 50.w)
-                                .background(ColorDefine.blue19A4FA.color)
-                                .cornerRadius(5.w)
+                            ModernActionButton(
+                                title: titleButton,
+                                useModernUI: homeViewModel.useModernUI,
+                                isPrimary: true,
+                                action: {
+                                    if viewModel.phase == .ready {
+                                        viewModel.initRhythm()
+                                    }
+                                    
+                                    if viewModel.phase == .start {
+                                        if !viewModel.canAddUserBeat(at: viewModel.scrollOffset) {
+                                            return
+                                        }
+                                        
+                                        let initialUserBeat = UserBeat(beatType: .beat, offset: viewModel.scrollOffset)
+                                        let userBeatIndex = viewModel.userBeats.count
+                                        let evaluation = viewModel.evaluateUserBeat(
+                                            initialUserBeat,
+                                            userBeatIndex: userBeatIndex
+                                        )
+                                        
+                                        let finalOffset = evaluation.adjustedOffset ?? viewModel.scrollOffset
+                                        let isPerfect = evaluation.beatAccuracy == .perfect
+                                        let newUserBeat = UserBeat(beatType: .beat, offset: finalOffset, isPerfect: isPerfect)
+                                        
+                                        let displayMessage = viewModel.formattedEvaluationMessage(for: evaluation)
+                                        viewModel.updateAccuracyScore(for: evaluation.beatAccuracy)
+                                        viewModel.updateStatistics(for: evaluation.beatAccuracy)
+                                        viewModel.showEvaluationMessage(displayMessage)
+                                        viewModel.userBeats.append(newUserBeat)
+                                    }
+                                    
+                                    if viewModel.phase == .completed {
+                                        onBack()
+                                    }
+                                }
+                            )
+                            .frame(height: 50.w)
                         }
                         .padding(.horizontal, 36.w)
                         .padding(.bottom, viewModel.phase == .completed ? 20.w : 100.w)
+                        .opacity(buttonAppeared ? 1 : 0)
+                        .offset(y: buttonAppeared ? 0 : 30)
+                        .animation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.4), value: buttonAppeared)
                     }
                     
                     if viewModel.phase == .retry || viewModel.phase == .completed {
-                        Button(action: {
-                            viewModel.retryPart()
-                        }) {
-                            Text(Localization.tryAgain.localizedString)
-                                .font(.roboto(.bold, size: 18))
-                                .foregroundColor(.white)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 50.w)
-                                .background(
-                                    viewModel.phase == .retry
-                                        ? ColorDefine.blue19A4FA.color
-                                        : ColorDefine.A4A4A4.color.opacity(0.4)
-                                )
-                                .cornerRadius(5.w)
-                        }
+                        ModernActionButton(
+                            title: Localization.tryAgain.localizedString,
+                            useModernUI: homeViewModel.useModernUI,
+                            isPrimary: viewModel.phase == .retry,
+                            action: {
+                                viewModel.retryPart()
+                            }
+                        )
+                        .frame(height: 50.w)
                         .padding(.horizontal, 36.w)
                         .padding(.bottom, 100.w)
+                        .opacity(buttonAppeared ? 1 : 0)
+                        .offset(y: buttonAppeared ? 0 : 30)
+                        .animation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.5), value: buttonAppeared)
                     }
                 }
             }
@@ -248,6 +303,13 @@ struct RhythmDetailView: View {
         }
         .hiddenNavigationBar()
         .edgesIgnoringSafeArea(.all)
+        .onAppear {
+            withAnimation {
+                headerAppeared = true
+                contentAppeared = true
+                buttonAppeared = true
+            }
+        }
     }
     
     func onBack() {

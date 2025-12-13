@@ -10,7 +10,8 @@ import SwiftUI
 struct LessonItemView: View {
     let image: String
     let title: String
-    let progress: Double // phần trăm từ 0 đến 100
+    let progress: Double
+    let useModernUI: Bool
 
     private var normalizedProgress: CGFloat {
         CGFloat(min(max(progress, 0), 100) / 100)
@@ -31,22 +32,61 @@ struct LessonItemView: View {
     var body: some View {
         VStack {
             ZStack {
-                // Viền nền (màu tím đậm)
+                // Glow effect cho modern UI
+                if useModernUI {
+                    RoundedRectangle(cornerRadius: 26)
+                        .fill(
+                            LinearGradient(
+                                colors: [ModernColors.electricPurple.opacity(0.3), ModernColors.neonBlue.opacity(0.2)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 165.h, height: 165.h)
+                        .blur(radius: 20)
+                }
+                
                 RoundedRectangle(cornerRadius: 26)
                     .stroke(
-                        ColorDefine.purple672FE4.color,
+                        useModernUI ?
+                            LinearGradient(
+                                colors: [ModernColors.cosmicPurple, ModernColors.deepPurple],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ) :
+                            LinearGradient(
+                                colors: [ColorDefine.purple672FE4.color],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ),
                         style: StrokeStyle(lineWidth: 7.h, lineCap: .round)
                     )
                     .frame(width: 165.h, height: 165.h)
-                // Viền sáng (màu xanh) chạy theo % hoàn thành
+                
                 RoundedRectangle(cornerRadius: 26)
                     .trim(from: 0, to: normalizedProgress)
                     .stroke(
-                        ColorDefine.blue26FFFF.color,
+                        useModernUI ?
+                            LinearGradient(
+                                colors: [ModernColors.neonBlue, ModernColors.electricCyan, ModernColors.neonPink],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            ) :
+                            LinearGradient(
+                                colors: [ColorDefine.blue26FFFF.color],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ),
                         style: StrokeStyle(lineWidth: 7.h, lineCap: .round)
                     )
                     .frame(width: 165.h, height: 165.h)
                     .rotationEffect(.degrees(-90))
+                    .shadow(
+                        color: useModernUI ? ModernColors.neonBlue.opacity(0.6) : .clear,
+                        radius: useModernUI ? 8 : 0
+                    )
+                    .animation(.easeInOut(duration: 0.5), value: normalizedProgress)
+                
                 // Ảnh bài học
                 Image(image)
                     .resizable()
@@ -54,6 +94,19 @@ struct LessonItemView: View {
                     .frame(width: 140.h, height: 140.h)
                     .background(Color.black)
                     .cornerRadius(16)
+                    .overlay(
+                        useModernUI ?
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(
+                                LinearGradient(
+                                    colors: [ModernColors.electricPurple.opacity(0.3), .clear],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 1
+                            )
+                        : nil
+                    )
             }
             Text(formattedTitle)
                 .font(.roboto(size: 18.h))
@@ -71,7 +124,8 @@ struct LessonItemView: View {
 struct LessonItemViewInActive: View {
     let image: String
     let title: String
-    let progress: Double // phần trăm từ 0 đến 100
+    let progress: Double
+    let useModernUI: Bool
 
     private var normalizedProgress: CGFloat {
         CGFloat(min(max(progress, 0), 100) / 100)
@@ -92,22 +146,61 @@ struct LessonItemViewInActive: View {
     var body: some View {
         VStack {
             ZStack {
-                // Viền nền (màu tím đậm)
+                // Glow effect lớn hơn cho item active
+                if useModernUI {
+                    RoundedRectangle(cornerRadius: 33)
+                        .fill(
+                            LinearGradient(
+                                colors: [ModernColors.electricPurple.opacity(0.4), ModernColors.neonBlue.opacity(0.3)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 216.5.h, height: 216.5.h)
+                        .blur(radius: 30)
+                }
+                
                 RoundedRectangle(cornerRadius: 33)
                     .stroke(
-                        ColorDefine.purple672FE4.color,
+                        useModernUI ?
+                            LinearGradient(
+                                colors: [ModernColors.cosmicPurple, ModernColors.deepPurple],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ) :
+                            LinearGradient(
+                                colors: [ColorDefine.purple672FE4.color],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ),
                         style: StrokeStyle(lineWidth: 9.5.h, lineCap: .round)
                     )
                     .frame(width: 216.5.h, height: 216.5.h)
-                // Viền sáng (màu xanh) chạy theo % hoàn thành
+                
                 RoundedRectangle(cornerRadius: 33)
                     .trim(from: 0, to: normalizedProgress)
                     .stroke(
-                        ColorDefine.blue26FFFF.color,
+                        useModernUI ?
+                            LinearGradient(
+                                colors: [ModernColors.neonBlue, ModernColors.electricCyan, ModernColors.neonPink],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            ) :
+                            LinearGradient(
+                                colors: [ColorDefine.blue26FFFF.color],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ),
                         style: StrokeStyle(lineWidth: 9.5.h, lineCap: .round)
                     )
                     .frame(width: 216.5.h, height: 216.5.h)
                     .rotationEffect(.degrees(-90))
+                    .shadow(
+                        color: useModernUI ? ModernColors.neonBlue.opacity(0.8) : .clear,
+                        radius: useModernUI ? 12 : 0
+                    )
+                    .animation(.easeInOut(duration: 0.5), value: normalizedProgress)
+                
                 // Ảnh bài học
                 Image(image)
                     .resizable()
@@ -115,6 +208,19 @@ struct LessonItemViewInActive: View {
                     .frame(width: 183.71.h, height: 183.71.h)
                     .background(Color.black)
                     .cornerRadius(16)
+                    .overlay(
+                        useModernUI ?
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(
+                                LinearGradient(
+                                    colors: [ModernColors.electricPurple.opacity(0.4), .clear],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 2
+                            )
+                        : nil
+                    )
             }
             Text(formattedTitle)
                 .font(.roboto(size: 18.h))
@@ -132,7 +238,8 @@ struct LessonItemViewInActive: View {
 struct LessonItemViewLocked: View {
     let image: String
     let title: String
-    let progress: Double // phần trăm từ 0 đến 100
+    let progress: Double
+    let useModernUI: Bool
 
     private var normalizedProgress: CGFloat {
         CGFloat(min(max(progress, 0), 100) / 100)
@@ -192,6 +299,6 @@ struct LessonItemViewLocked: View {
 }
 
 #Preview {
-    LessonItemViewInActive(image: "lesson2", title: "Lấy hơi nhanh và nhiều - Lấy hơi nhanh và nhiều ", progress: 50)
+    LessonItemViewInActive(image: "lesson2", title: "Lấy hơi nhanh và nhiều - Lấy hơi nhanh và nhiều ", progress: 50, useModernUI: true)
         .background(Color.black)
 }

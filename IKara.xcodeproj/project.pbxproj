@@ -83,6 +83,12 @@
 		1DE86C0E2ED0039F00C5B63A /* PracticeResultDialogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE86C0D2ED0039F00C5B63A /* PracticeResultDialogView.swift */; };
 		1DECEB512ED4923F003FF67A /* PitchRange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DECEB502ED49238003FF67A /* PitchRange.swift */; };
 		1DECEB552ED4A4DC003FF67A /* PitchRangeDTO+Mapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DECEB542ED4A4C7003FF67A /* PitchRangeDTO+Mapping.swift */; };
+		319C39772EED40F30026E72A /* PKBattleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 319C39752EED40F30026E72A /* PKBattleViewModel.swift */; };
+		319C39792EED40F30026E72A /* PKBattleStates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 319C39732EED40F30026E72A /* PKBattleStates.swift */; };
+		319C397A2EED40F30026E72A /* PKBattleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 319C39742EED40F30026E72A /* PKBattleView.swift */; };
+		319C397B2EED40F30026E72A /* PKBattleComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 319C39712EED40F30026E72A /* PKBattleComponents.swift */; };
+		319C397C2EED40F30026E72A /* PKBattleModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 319C39722EED40F30026E72A /* PKBattleModels.swift */; };
+		319C397E2EED4AE10026E72A /* FloatingPKButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 319C397D2EED4AE10026E72A /* FloatingPKButton.swift */; };
 		3C05D91AE8FF310EF2C0A31E /* Pods_IKara.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94CF18819A6511C03F5159C8 /* Pods_IKara.framework */; };
 		8405ED142EC3257800849232 /* lesson_quiz.json in Resources */ = {isa = PBXBuildFile; fileRef = 8405ED132EC3256000849232 /* lesson_quiz.json */; };
 		8405ED1A2EC3270200849232 /* LessonDTO+Mapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8405ED192EC326FC00849232 /* LessonDTO+Mapping.swift */; };
@@ -447,6 +453,12 @@
 		1DE86C0D2ED0039F00C5B63A /* PracticeResultDialogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeResultDialogView.swift; sourceTree = "<group>"; };
 		1DECEB502ED49238003FF67A /* PitchRange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchRange.swift; sourceTree = "<group>"; };
 		1DECEB542ED4A4C7003FF67A /* PitchRangeDTO+Mapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PitchRangeDTO+Mapping.swift"; sourceTree = "<group>"; };
+		319C39712EED40F30026E72A /* PKBattleComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKBattleComponents.swift; sourceTree = "<group>"; };
+		319C39722EED40F30026E72A /* PKBattleModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKBattleModels.swift; sourceTree = "<group>"; };
+		319C39732EED40F30026E72A /* PKBattleStates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKBattleStates.swift; sourceTree = "<group>"; };
+		319C39742EED40F30026E72A /* PKBattleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKBattleView.swift; sourceTree = "<group>"; };
+		319C39752EED40F30026E72A /* PKBattleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKBattleViewModel.swift; sourceTree = "<group>"; };
+		319C397D2EED4AE10026E72A /* FloatingPKButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingPKButton.swift; sourceTree = "<group>"; };
 		3E853B5DF004C37CFBE96B30 /* Pods-IKara.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IKara.release.xcconfig"; path = "Target Support Files/Pods-IKara/Pods-IKara.release.xcconfig"; sourceTree = "<group>"; };
 		8405ED132EC3256000849232 /* lesson_quiz.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = lesson_quiz.json; sourceTree = "<group>"; };
 		8405ED192EC326FC00849232 /* LessonDTO+Mapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LessonDTO+Mapping.swift"; sourceTree = "<group>"; };
@@ -1143,6 +1155,19 @@
 			path = DeleteAccount;
 			sourceTree = "<group>";
 		};
+		319C39762EED40F30026E72A /* PKBattle */ = {
+			isa = PBXGroup;
+			children = (
+				319C39712EED40F30026E72A /* PKBattleComponents.swift */,
+				319C39722EED40F30026E72A /* PKBattleModels.swift */,
+				319C39732EED40F30026E72A /* PKBattleStates.swift */,
+				319C39742EED40F30026E72A /* PKBattleView.swift */,
+				319C39752EED40F30026E72A /* PKBattleViewModel.swift */,
+				319C397D2EED4AE10026E72A /* FloatingPKButton.swift */,
+			);
+			path = PKBattle;
+			sourceTree = "<group>";
+		};
 		8405ED122EC3255A00849232 /* Json */ = {
 			isa = PBXGroup;
 			children = (
@@ -1528,6 +1553,7 @@
 				84E67FAE2ED45CF3008EBCE3 /* SubViews */,
 				84E67FAF2ED45CF3008EBCE3 /* BreathView.swift */,
 				84E67FB02ED45CF3008EBCE3 /* BreathViewModel.swift */,
+				319C39762EED40F30026E72A /* PKBattle */,
 			);
 			path = Breath;
 			sourceTree = "<group>";
@@ -2168,6 +2194,7 @@ Crashlytics Run Script */ = {
 				900D00282ECC16E3000D625B /* RhythmUsecase.swift in Sources */,
 				A08E1EF52DFFBAB7009FF52D /* UserModel.swift in Sources */,
 				900D00212ECC0E46000D625B /* BreathDTO+Mapping.swift in Sources */,
+				319C397E2EED4AE10026E72A /* FloatingPKButton.swift in Sources */,
 				844554402ECACCE2004C7ACC /* PerformanceDTO+Mapping.swift in Sources */,
 				8405ED2B2EC335FC00849232 /* LessonUsecase.swift in Sources */,
 				84680D592ECD883D00B33291 /* PracticeDetailView.swift in Sources */,
@@ -2305,6 +2332,11 @@ Crashlytics Run Script */ = {
 				90E0ECB02EE9208800FA3E0F /* RhythmVisualizationUIView+Animation.swift in Sources */,
 				90E0ECB12EE9208800FA3E0F /* RhythmVisualizationUIView+Drawing.swift in Sources */,
 				90E0ECB22EE9208800FA3E0F /* RhythmVisualizationUIView+Position.swift in Sources */,
+				319C39772EED40F30026E72A /* PKBattleViewModel.swift in Sources */,
+				319C39792EED40F30026E72A /* PKBattleStates.swift in Sources */,
+				319C397A2EED40F30026E72A /* PKBattleView.swift in Sources */,
+				319C397B2EED40F30026E72A /* PKBattleComponents.swift in Sources */,
+				319C397C2EED40F30026E72A /* PKBattleModels.swift in Sources */,
 				06198DE32ED6A90B000B2776 /* DetectPitchManager.swift in Sources */,
 				84E67FB42ED45CF3008EBCE3 /* BreathDetailViewModel.swift in Sources */,
 				84E67FB52ED45CF3008EBCE3 /* BreathDetailView.swift in Sources */,
@@ -2524,7 +2556,7 @@ Crashlytics Run Script */ = {
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "${APP_BUILD}";
-				DEVELOPMENT_TEAM = CKMBVPV7RZ;
+				DEVELOPMENT_TEAM = 4YMZR83M85;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = IKara/Resource/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -2545,6 +2577,7 @@ Crashlytics Run Script */ = {
 				);
 				MARKETING_VERSION = "${APP_VERSION}";
 				PRODUCT_BUNDLE_IDENTIFIER = "${PRODUCT_BUNDLE_IDENTIFIER}";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.vnapp.iKaraccc;
 				PRODUCT_NAME = "$(PRODUCT_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -2563,7 +2596,7 @@ Crashlytics Run Script */ = {
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "${APP_BUILD}";
-				DEVELOPMENT_TEAM = CKMBVPV7RZ;
+				DEVELOPMENT_TEAM = 4YMZR83M85;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = IKara/Resource/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -2584,6 +2617,7 @@ Crashlytics Run Script */ = {
 				);
 				MARKETING_VERSION = "${APP_VERSION}";
 				PRODUCT_BUNDLE_IDENTIFIER = "${PRODUCT_BUNDLE_IDENTIFIER}";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.vnapp.iKaraccc;
 				PRODUCT_NAME = "$(PRODUCT_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;

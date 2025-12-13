@@ -122,19 +122,29 @@ struct AiChatView: View {
     @State private var messages: [ChatMessage] = []
     @State private var isTyping = false
     @State private var scrollProxy: ScrollViewProxy?
+    @State private var welcomeAppeared = false
+    @State private var inputAppeared = false
+    @EnvironmentObject var homeViewModel: HomeViewModel
     
     private let aiService = AIResponseService.shared
     
     var body: some View {
         ZStack {
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color(red: 0.05, green: 0.05, blue: 0.15),
-                    Color(red: 0.1, green: 0.1, blue: 0.2)
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            // Modern gradient background
+            Group {
+                if homeViewModel.useModernUI {
+                    ModernColors.bgGradient1()
+                } else {
+                    LinearGradient(
+                        gradient: Gradient(colors: [
+                            Color(red: 0.05, green: 0.05, blue: 0.15),
+                            Color(red: 0.1, green: 0.1, blue: 0.2)
+                        ]),
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                }
+            }
             .edgesIgnoringSafeArea(.all)
             
             VStack(spacing: 0) {
@@ -179,16 +189,33 @@ struct AiChatView: View {
         VStack(spacing: 24.h) {
             Spacer()
             
+            // AI Icon với animation
             ZStack {
+                // Glow effect
                 Circle()
-                    .fill(ColorDefine.blue19A4FA.color.opacity(0.2))
+                    .fill(
+                        RadialGradient(
+                            colors: [
+                                homeViewModel.useModernUI
+                                ? ModernColors.electricCyan.opacity(0.3)
+                                : ColorDefine.blue19A4FA.color.opacity(0.2),
+                                .clear
+                            ],
+                            center: .center,
+                            startRadius: 0,
+                            endRadius: 60
+                        )
+                    )
                     .frame(width: 120.w, height: 120.w)
                     .blur(radius: 20)
                 
                 Circle()
                     .fill(
                         LinearGradient(
-                            gradient: Gradient(colors: [
+                            gradient: Gradient(colors: homeViewModel.useModernUI ? [
+                                ModernColors.electricCyan,
+                                ModernColors.neonBlue
+                            ] : [
                                 ColorDefine.blue19A4FA.color,
                                 ColorDefine.blue19A4FA.color.opacity(0.7)
                             ]),
@@ -197,42 +224,71 @@ struct AiChatView: View {
                         )
                     )
                     .frame(width: 80.w, height: 80.w)
+                    .shadow(
+                        color: homeViewModel.useModernUI
+                        ? ModernColors.electricCyan.opacity(0.5)
+                        : ColorDefine.blue19A4FA.color.opacity(0.3),
+                        radius: 15,
+                        y: 8
+                    )
                 
                 Image(systemName: "brain.head.profile")
                     .font(.system(size: 40.w, weight: .semibold))
                     .foregroundColor(.white)
             }
+            .scaleEffect(welcomeAppeared ? 1 : 0.8)
+            .opacity(welcomeAppeared ? 1 : 0)
+            .animation(.spring(response: 0.6, dampingFraction: 0.7), value: welcomeAppeared)
             
             VStack(spacing: 8.h) {
                 Text("AI Vocal Coach")
                     .font(.roboto(.bold, size: 28.h))
                     .foregroundColor(.white)
+                    .shadow(
+                        color: homeViewModel.useModernUI ? ModernColors.electricCyan.opacity(0.3) : .clear,
+                        radius: 8
+                    )
                 
                 Text("Trợ lý AI chuyên nghiệp")
                     .font(.roboto(.medium, size: 16.h))
-                    .foregroundColor(ColorDefine.blue19A4FA.color)
+                    .foregroundColor(
+                        homeViewModel.useModernUI
+                        ? ModernColors.electricCyan.opacity(0.8)
+                        : ColorDefine.blue19A4FA.color
+                    )
             }
+            .opacity(welcomeAppeared ? 1 : 0)
+            .offset(y: welcomeAppeared ? 0 : 20)
+            .animation(.easeOut(duration: 0.6).delay(0.2), value: welcomeAppeared)
             
             VStack(spacing: 12.h) {
-                SuggestedQuestionView(text: "Làm thế nào để hát cao hơn?")
+                ForEach(Array([
+                    "Làm thế nào để hát cao hơn?",
+                    "Cách luyện thanh đúng cách?",
+                    "Cải thiện kỹ thuật hơi thế nào?"
+                ].enumerated()), id: \.offset) { index, text in
+                    SuggestedQuestionView(
+                        text: text,
+                        useModernUI: homeViewModel.useModernUI
+                    )
                     .onTapGesture {
-                        sendPredefinedMessage("Làm thế nào để hát cao hơn?")
+                        sendPredefinedMessage(text)
                     }
-                
-                SuggestedQuestionView(text: "Cách luyện thanh đúng cách?")
-                    .onTapGesture {
-                        sendPredefinedMessage("Cách luyện thanh đúng cách?")
-                    }
-                
-                SuggestedQuestionView(text: "Cải thiện kỹ thuật hơi thế nào?")
-                    .onTapGesture {
-                        sendPredefinedMessage("Cải thiện kỹ thuật hơi thế nào?")
-                    }
+                    .opacity(welcomeAppeared ? 1 : 0)
+                    .offset(y: welcomeAppeared ? 0 : 30)
+                    .animation(.easeOut(duration: 0.5).delay(0.3 + Double(index) * 0.1), value: welcomeAppeared)
+                }
             }
             .padding(.horizontal, 32.w)
             
             Spacer()
             Spacer()
+        }
+        .onAppear {
+            withAnimation {
+                welcomeAppeared = true
+                inputAppeared = true
+            }
         }
     }
     
@@ -244,8 +300,32 @@ struct AiChatView: View {
                 .padding(.horizontal, 16.w)
                 .padding(.vertical, 12.h)
                 .background(
-                    RoundedRectangle(cornerRadius: 24.w)
-                        .fill(Color.white.opacity(0.15))
+                    RoundedRectangle(cornerRadius: homeViewModel.useModernUI ? 24.w : 20.w)
+                        .fill(
+                            homeViewModel.useModernUI
+                            ? LinearGradient(
+                                colors: [
+                                    ModernColors.deepPurple.opacity(0.4),
+                                    ModernColors.darkPurple.opacity(0.3)
+                                ],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                            : LinearGradient(
+                                colors: [Color.white.opacity(0.15)],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: homeViewModel.useModernUI ? 24.w : 20.w)
+                                .stroke(
+                                    homeViewModel.useModernUI
+                                    ? ModernColors.electricCyan.opacity(0.3)
+                                    : Color.clear,
+                                    lineWidth: 1
+                                )
+                        )
                 )
             
             Button(action: {
@@ -265,10 +345,23 @@ struct AiChatView: View {
                                     endPoint: .bottomTrailing
                                 )
                                 : LinearGradient(
-                                    colors: [ColorDefine.blue19A4FA.color, ColorDefine.blue19A4FA.color.opacity(0.8)],
+                                    colors: homeViewModel.useModernUI ? [
+                                        ModernColors.electricCyan,
+                                        ModernColors.neonBlue
+                                    ] : [
+                                        ColorDefine.blue19A4FA.color,
+                                        ColorDefine.blue19A4FA.color.opacity(0.8)
+                                    ],
                                     startPoint: .topLeading,
                                     endPoint: .bottomTrailing
                                 )
+                            )
+                            .shadow(
+                                color: !messageText.isEmpty && homeViewModel.useModernUI
+                                ? ModernColors.electricCyan.opacity(0.5)
+                                : .clear,
+                                radius: 12,
+                                y: 6
                             )
                     )
             }
@@ -276,6 +369,9 @@ struct AiChatView: View {
         }
         .padding(.horizontal, 16.w)
         .padding(.vertical, 12.h)
+        .opacity(inputAppeared ? 1 : 0)
+        .offset(y: inputAppeared ? 0 : 30)
+        .animation(.easeOut(duration: 0.5).delay(0.6), value: inputAppeared)
     }
     
     private func sendPredefinedMessage(_ text: String) {
@@ -304,12 +400,18 @@ struct AiChatView: View {
 
 struct SuggestedQuestionView: View {
     let text: String
+    var useModernUI: Bool = false
+    @State private var isPressed = false
     
     var body: some View {
         HStack {
             Image(systemName: "sparkles")
                 .font(.system(size: 14.w))
-                .foregroundColor(ColorDefine.blue19A4FA.color)
+                .foregroundColor(
+                    useModernUI
+                    ? ModernColors.electricCyan
+                    : ColorDefine.blue19A4FA.color
+                )
             
             Text(text)
                 .font(.roboto(.regular, size: 15.h))
@@ -325,28 +427,69 @@ struct SuggestedQuestionView: View {
         .padding(.vertical, 12.h)
         .background(
             RoundedRectangle(cornerRadius: 16.w)
-                .fill(Color.white.opacity(0.1))
+                .fill(
+                    useModernUI
+                    ? LinearGradient(
+                        colors: [
+                            ModernColors.deepPurple.opacity(0.3),
+                            ModernColors.darkPurple.opacity(0.2)
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                    : LinearGradient(
+                        colors: [Color.white.opacity(0.1)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
                 .overlay(
                     RoundedRectangle(cornerRadius: 16.w)
-                        .stroke(ColorDefine.blue19A4FA.color.opacity(0.3), lineWidth: 1)
+                        .stroke(
+                            useModernUI
+                            ? ModernColors.electricCyan.opacity(0.3)
+                            : ColorDefine.blue19A4FA.color.opacity(0.3),
+                            lineWidth: 1
+                        )
                 )
+                .shadow(
+                    color: useModernUI ? ModernColors.electricCyan.opacity(0.2) : .clear,
+                    radius: isPressed ? 5 : 10,
+                    y: isPressed ? 2 : 5
+                )
+        )
+        .scaleEffect(isPressed ? 0.97 : 1.0)
+        .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isPressed)
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 0)
+                .onChanged { _ in isPressed = true }
+                .onEnded { _ in isPressed = false }
         )
     }
 }
 
 struct TypingIndicatorView: View {
     @State private var animationAmount = 0.0
+    @EnvironmentObject var homeViewModel: HomeViewModel
     
     var body: some View {
         HStack(alignment: .center, spacing: 4.w) {
             Image(systemName: "brain.head.profile")
                 .font(.system(size: 16.w))
-                .foregroundColor(ColorDefine.blue19A4FA.color)
+                .foregroundColor(
+                    homeViewModel.useModernUI
+                    ? ModernColors.electricCyan
+                    : ColorDefine.blue19A4FA.color
+                )
             
             HStack(spacing: 4.w) {
                 ForEach(0..<3) { index in
                     Circle()
-                        .fill(ColorDefine.blue19A4FA.color)
+                        .fill(
+                            homeViewModel.useModernUI
+                            ? ModernColors.electricCyan
+                            : ColorDefine.blue19A4FA.color
+                        )
                         .frame(width: 8.w, height: 8.w)
                         .opacity(animationAmount == Double(index) ? 1 : 0.3)
                 }
@@ -356,7 +499,22 @@ struct TypingIndicatorView: View {
         .padding(.vertical, 10.h)
         .background(
             RoundedRectangle(cornerRadius: 16.w)
-                .fill(Color.white.opacity(0.1))
+                .fill(
+                    homeViewModel.useModernUI
+                    ? LinearGradient(
+                        colors: [
+                            ModernColors.deepPurple.opacity(0.3),
+                            ModernColors.darkPurple.opacity(0.2)
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                    : LinearGradient(
+                        colors: [Color.white.opacity(0.1)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
         )
         .frame(maxWidth: .infinity, alignment: .leading)
         .onAppear {
@@ -376,6 +534,8 @@ struct ChatMessage: Identifiable {
 
 struct ChatBubbleView: View {
     let message: ChatMessage
+    @State private var appeared = false
+    @EnvironmentObject var homeViewModel: HomeViewModel
     
     var body: some View {
         HStack(alignment: .top, spacing: 8.w) {
@@ -383,12 +543,25 @@ struct ChatBubbleView: View {
                 Circle()
                     .fill(
                         LinearGradient(
-                            colors: [ColorDefine.blue19A4FA.color, ColorDefine.blue19A4FA.color.opacity(0.7)],
+                            colors: homeViewModel.useModernUI ? [
+                                ModernColors.electricCyan,
+                                ModernColors.neonBlue
+                            ] : [
+                                ColorDefine.blue19A4FA.color,
+                                ColorDefine.blue19A4FA.color.opacity(0.7)
+                            ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
                     )
                     .frame(width: 32.w, height: 32.w)
+                    .shadow(
+                        color: homeViewModel.useModernUI
+                        ? ModernColors.electricCyan.opacity(0.4)
+                        : .clear,
+                        radius: 8,
+                        y: 4
+                    )
                     .overlay(
                         Image(systemName: "brain.head.profile")
                             .font(.system(size: 16.w, weight: .semibold))
@@ -408,15 +581,34 @@ struct ChatBubbleView: View {
                         .fill(
                             message.isUser
                             ? LinearGradient(
-                                colors: [ColorDefine.blue19A4FA.color, ColorDefine.blue19A4FA.color.opacity(0.85)],
+                                colors: homeViewModel.useModernUI ? [
+                                    ModernColors.electricCyan.opacity(0.8),
+                                    ModernColors.neonBlue.opacity(0.7)
+                                ] : [
+                                    ColorDefine.blue19A4FA.color,
+                                    ColorDefine.blue19A4FA.color.opacity(0.85)
+                                ],
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             )
                             : LinearGradient(
-                                colors: [Color.white.opacity(0.15), Color.white.opacity(0.1)],
+                                colors: homeViewModel.useModernUI ? [
+                                    ModernColors.deepPurple.opacity(0.4),
+                                    ModernColors.darkPurple.opacity(0.3)
+                                ] : [
+                                    Color.white.opacity(0.15),
+                                    Color.white.opacity(0.1)
+                                ],
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             )
+                        )
+                        .shadow(
+                            color: message.isUser && homeViewModel.useModernUI
+                            ? ModernColors.electricCyan.opacity(0.3)
+                            : .clear,
+                            radius: 8,
+                            y: 4
                         )
                 )
             
@@ -424,13 +616,35 @@ struct ChatBubbleView: View {
             
             if message.isUser {
                 Circle()
-                    .fill(Color.gray.opacity(0.3))
+                    .fill(
+                        homeViewModel.useModernUI
+                        ? LinearGradient(
+                            colors: [
+                                ModernColors.electricPurple.opacity(0.5),
+                                ModernColors.deepPurple.opacity(0.6)
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                        : LinearGradient(
+                            colors: [Color.gray.opacity(0.3)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
                     .frame(width: 32.w, height: 32.w)
                     .overlay(
                         Image(systemName: "person.fill")
                             .font(.system(size: 16.w))
                             .foregroundColor(.white)
                     )
+            }
+        }
+        .opacity(appeared ? 1 : 0)
+        .offset(y: appeared ? 0 : 20)
+        .onAppear {
+            withAnimation(.easeOut(duration: 0.4)) {
+                appeared = true
             }
         }
     }

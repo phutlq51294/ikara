@@ -11,8 +11,6 @@ struct HomeView: View {
     @State private var showEditProfile = false
     @State private var editProfileViewModel: EditProfileViewModel?
     @State private var meViewModel = MeViewModel()
-    @State private var showAIChat = false
-    
     var body: some View {
         ZStack {
             TabBarControllerWrapper(
@@ -37,59 +35,69 @@ struct HomeView: View {
                 isPresented: $viewModel.shouldShowDialogVersion,
                 storeUrl: $viewModel.storeUrl
             )
-            
-            if viewModel.showNewFeatures {
-                FloatingAIButton(showAIChat: $showAIChat)
-                    .zIndex(999)
-            }
-        }
-        .sheet(isPresented: $showAIChat) {
-            NavigationView {
-                AiChatView()
-                    .navigationBarTitleDisplayMode(.inline)
-                    .navigationBarItems(
-                        leading: Text(Localization.aiChatTitle.localizedString)
-                            .font(.roboto(.bold, size: 18.h))
-                            .foregroundColor(.white),
-                        trailing: Button(action: {
-                            showAIChat = false
-                        }) {
-                            Image(systemName: "xmark.circle.fill")
-                                .font(.system(size: 24.w))
-                                .foregroundColor(.gray)
-                        }
-                    )
-                    .background(
-                        NavigationConfigurator { nav in
-                            nav.navigationBar.barTintColor = UIColor.black
-                            nav.navigationBar.isTranslucent = false
-                        }
-                    )
-            }
         }
     }
     
     private var tabBarOverlay: some View {
-        Rectangle()
-            .fill(Color.black)
-            .frame(height: 90.h)
-            .shadow(
-                color: Color(red: 0.14, green: 0.16, blue: 0.42, opacity: 0.10),
-                radius: 6.w
-            )
-            .overlay(
-                HStack(alignment: .center, spacing: 0) {
-                    TabItemView(homeViewModel: viewModel, tabItem: .lesson)
-                    TabItemView(homeViewModel: viewModel, tabItem: .pratice)
-                    TabItemView(homeViewModel: viewModel, tabItem: .breath)
-                    TabItemView(homeViewModel: viewModel, tabItem: .rhythm)
-                    TabItemView(homeViewModel: viewModel, tabItem: .perform)
-                }
-                    .frame(maxHeight: .infinity, alignment: .top)
-                    .padding(.top, 9.h)
-            )
-            .offset(y: viewModel.hideTabbar ? 120 : 0)
-            .animation(.easeOut(duration: 0.25), value: viewModel.hideTabbar)
+        ZStack {
+            // Glow effect cho modern UI
+            if viewModel.useModernUI {
+                Rectangle()
+                    .fill(
+                        LinearGradient(
+                            colors: [ModernColors.electricPurple.opacity(0.2), ModernColors.deepPurple.opacity(0.3)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                    .frame(height: 90.h)
+                    .blur(radius: 20)
+            }
+            
+            Rectangle()
+                .fill(
+                    viewModel.useModernUI ?
+                    LinearGradient(
+                        colors: [ModernColors.darkPurple, ModernColors.midnightBlue],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    ) :
+                    LinearGradient(colors: [Color.black], startPoint: .top, endPoint: .bottom)
+                )
+                .frame(height: 90.h)
+                .overlay(
+                    viewModel.useModernUI ?
+                    Rectangle()
+                        .fill(
+                            LinearGradient(
+                                colors: [ModernColors.electricPurple.opacity(0.3), ModernColors.neonBlue.opacity(0.2)],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                        .frame(height: 1)
+                        .frame(maxHeight: .infinity, alignment: .top)
+                    : nil
+                )
+                .shadow(
+                    color: viewModel.useModernUI ? ModernColors.electricPurple.opacity(0.3) : Color(red: 0.14, green: 0.16, blue: 0.42, opacity: 0.10),
+                    radius: viewModel.useModernUI ? 15 : 6.w,
+                    y: viewModel.useModernUI ? -5 : 0
+                )
+                .overlay(
+                    HStack(alignment: .center, spacing: 0) {
+                        TabItemView(homeViewModel: viewModel, tabItem: .lesson)
+                        TabItemView(homeViewModel: viewModel, tabItem: .pratice)
+                        TabItemView(homeViewModel: viewModel, tabItem: .breath)
+                        TabItemView(homeViewModel: viewModel, tabItem: .rhythm)
+                        TabItemView(homeViewModel: viewModel, tabItem: .perform)
+                    }
+                        .frame(maxHeight: .infinity, alignment: .top)
+                        .padding(.top, 9.h)
+                )
+        }
+        .offset(y: viewModel.hideTabbar ? 120 : 0)
+        .animation(.easeOut(duration: 0.25), value: viewModel.hideTabbar)
     }
     
     private var backgroundColor: Color {
@@ -199,29 +207,39 @@ struct TabBarControllerWrapper: UIViewControllerRepresentable {
 struct FloatingAIButton: View {
     @State private var position = CGPoint(x: ScreenUtils.width - 80.w, y: ScreenUtils.height - 200.h)
     @State private var isDragging = false
+    @State private var isPulsing = false
     @Binding var showAIChat: Bool
+    @EnvironmentObject var homeViewModel: HomeViewModel
     
     var body: some View {
         ZStack {
+            // Glow effect
             Circle()
                 .fill(
                     RadialGradient(
                         gradient: Gradient(colors: [
-                            ColorDefine.blue19A4FA.color.opacity(0.3),
+                            homeViewModel.useModernUI
+                            ? ModernColors.electricCyan.opacity(0.4)
+                            : ColorDefine.blue19A4FA.color.opacity(0.3),
                             Color.clear
                         ]),
                         center: .center,
                         startRadius: 5,
-                        endRadius: 35
+                        endRadius: 40
                     )
                 )
-                .frame(width: 70.w, height: 70.w)
-                .blur(radius: 5)
+                .frame(width: 80.w, height: 80.w)
+                .blur(radius: 10)
+                .scaleEffect(isPulsing ? 1.2 : 1.0)
+                .opacity(isPulsing ? 0.8 : 1.0)
             
             Circle()
                 .fill(
                     LinearGradient(
-                        gradient: Gradient(colors: [
+                        gradient: Gradient(colors: homeViewModel.useModernUI ? [
+                            ModernColors.electricCyan,
+                            ModernColors.neonBlue
+                        ] : [
                             ColorDefine.blue19A4FA.color,
                             ColorDefine.blue19A4FA.color.opacity(0.8)
                         ]),
@@ -230,7 +248,14 @@ struct FloatingAIButton: View {
                     )
                 )
                 .frame(width: 60.w, height: 60.w)
-                .shadow(color: Color.black.opacity(0.3), radius: 8.w, x: 0, y: 4.h)
+                .shadow(
+                    color: homeViewModel.useModernUI
+                    ? ModernColors.electricCyan.opacity(0.5)
+                    : Color.black.opacity(0.3),
+                    radius: homeViewModel.useModernUI ? 15 : 8.w,
+                    x: 0,
+                    y: homeViewModel.useModernUI ? 8 : 4.h
+                )
             
             VStack(spacing: 2.h) {
                 Image(systemName: "brain.head.profile")
@@ -258,6 +283,11 @@ struct FloatingAIButton: View {
         .onTapGesture {
             if !isDragging {
                 showAIChat = true
+            }
+        }
+        .onAppear {
+            withAnimation(.easeInOut(duration: 2.0).repeatForever(autoreverses: true)) {
+                isPulsing = true
             }
         }
     }
