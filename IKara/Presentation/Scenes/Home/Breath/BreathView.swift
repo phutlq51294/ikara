@@ -25,7 +25,7 @@ struct BreathView: View {
             ))
             
             VStack(spacing: 0) {
-                customHeader
+                TabHeader(title: Localization.practiceBreath.localizedString)
                 
                 // List bài tập
                 if viewModel.breathParts.isEmpty {
@@ -104,21 +104,6 @@ struct BreathView: View {
     
     private var contentTopPadding: CGFloat {
         TabHeaderDefaults.contentTopPadding
-    }
-    
-    private var customHeader: some View {
-        VStack(spacing: 0) {
-            HStack {
-                Text(Localization.practiceBreath.localizedString)
-                    .font(.roboto(.bold, size: 24))
-                    .foregroundColor(.white)
-                
-                Spacer()
-            }
-            .padding(.horizontal, 24.w)
-            .padding(.top, contentTopPadding)
-            .padding(.bottom, 16.h)
-        }
     }
 }
 
